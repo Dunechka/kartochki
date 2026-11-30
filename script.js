@@ -278,7 +278,8 @@ function render() {
   document.getElementById('overall-count').textContent = `Знаю ${knownCount} из ${cards.length} · ${percent}%`;
   document.getElementById('overall-progress').value = percent;
   const selectedCategory = newCategory.value;
-  for (const select of [newCategory, activeCategory]) {
+  const selectedEditCategory = editCategory.value;
+  for (const select of [newCategory, activeCategory, editCategory]) {
     select.replaceChildren();
     for (const category of categories) {
       const option = document.createElement('option');
@@ -288,9 +289,12 @@ function render() {
     }
   }
   newCategory.value = categories.some(category => category.id === selectedCategory) ? selectedCategory : defaultCategory.id;
+  editCategory.value = categories.some(category => category.id === selectedEditCategory) ? selectedEditCategory : defaultCategory.id;
   activeCategory.value = active?.categoryId ?? defaultCategory.id;
   activeCategory.disabled = !active;
   const categoryList = document.getElementById('category-list');
+  const goalForms = new Map(Array.from(categoryList.querySelectorAll('.goal-form'), goalForm =>
+    [goalForm.querySelector('input').id, goalForm]));
   categoryList.replaceChildren();
   for (const category of categories) {
     const item = document.createElement('li');
@@ -312,7 +316,9 @@ function render() {
     label.textContent = 'Цель слов';
     const input = document.createElement('input');
     input.id = label.htmlFor;
-    input.type = 'text';
+    input.type = 'number';
+    input.min = '1';
+    input.step = '1';
     input.inputMode = 'numeric';
     input.value = category.goal ? String(category.goal) : '';
     const hint = document.createElement('p');
@@ -331,20 +337,34 @@ function render() {
       event.preventDefault();
       const value = input.value.trim();
       const goal = value === '' ? null : Number(value);
-      if (value !== '' && (!/^\d+$/.test(value) || !Number.isSafeInteger(goal) || goal <= 0)) {
+      if (input.validity.badInput || (value !== '' && (!/^\d+$/.test(value) || !Number.isSafeInteger(goal) || goal <= 0))) {
         error.textContent = 'Введите целое число больше нуля или очистите поле.';
         input.setAttribute('aria-invalid', 'true');
         input.focus();
         return;
       }
       category.goal = goal;
+      error.textContent = '';
+      input.setAttribute('aria-invalid', 'false');
       save();
       render();
       document.getElementById(`goal-${category.id}`).focus();
     });
     field.append(label, input, hint, error);
     goalForm.append(field, button);
-    item.append(heading, stats, goalForm);
+    item.append(heading, stats, goalForms.get(input.id) ?? goalForm);
+    if (category.goal) {
+      const percent = known >= category.goal ? 100 : Math.min(99, Math.round(known / category.goal * 100));
+      const progressLabel = document.createElement('label');
+      progressLabel.htmlFor = `progress-${category.id}`;
+      progressLabel.textContent = `К цели: ${percent}%`;
+      const progress = document.createElement('progress');
+      progress.id = progressLabel.htmlFor;
+      progress.max = 100;
+      progress.value = percent;
+      progress.textContent = `${percent}%`;
+      item.append(progressLabel, progress);
+    }
     if (category.goal && (categoryCards.length < category.goal || known >= category.goal)) {
       const message = document.createElement('p');
       const reached = known >= category.goal;
@@ -509,10 +529,18 @@ categoryForm.addEventListener('submit', event => {
   const name = categoryName.value.trim();
   const duplicate = categories.some(category => category.name.toLocaleLowerCase('ru') === name.toLocaleLowerCase('ru'));
   const error = !name ? 'Введите название категории.' : duplicate ? 'Такая категория уже есть.' : '';
+  const goalInput = document.getElementById('category-goal');
+  const goalValue = goalInput.value.trim();
+  const goal = goalValue === '' ? null : Number(goalValue);
+  const goalError = goalInput.validity.badInput || (goalValue !== '' && (!/^\d+$/.test(goalValue) || !Number.isSafeInteger(goal) || goal <= 0))
+    ? 'Введите целое число больше нуля или очистите поле.' : '';
+  goalInput.setAttribute('aria-invalid', String(Boolean(goalError)));
+  document.getElementById('category-goal-error').textContent = goalError;
   categoryName.setAttribute('aria-invalid', String(Boolean(error)));
   document.getElementById('category-error').textContent = error;
   if (error) { categoryName.focus(); return; }
-  categories.push({ id: crypto.randomUUID(), name, goal: null });
+  if (goalError) { goalInput.focus(); return; }
+  categories.push({ id: crypto.randomUUID(), name, goal });
   save();
   categoryForm.reset();
   render();

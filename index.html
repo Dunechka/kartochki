@@ -93,6 +93,7 @@
       <h3>Своя категория</h3>
       <form id="category-form" novalidate>
         <div><label for="category-name">Название категории</label><input id="category-name" required aria-describedby="category-error"><p id="category-error" class="error" aria-live="polite"></p></div>
+        <div><label for="category-goal">Цель слов (необязательно)</label><input id="category-goal" type="number" min="1" step="1" inputmode="numeric" aria-describedby="category-goal-hint category-goal-error"><p id="category-goal-hint" class="goal-hint">Пустое поле — без цели.</p><p id="category-goal-error" class="error" aria-live="polite"></p></div>
         <button type="submit">Создать категорию</button>
       </form>
       <h3>Мои категории</h3>
