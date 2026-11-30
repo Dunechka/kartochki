@@ -517,10 +517,18 @@ categoryForm.addEventListener('submit', event => {
   const name = categoryName.value.trim();
   const duplicate = categories.some(category => category.name.toLocaleLowerCase('ru') === name.toLocaleLowerCase('ru'));
   const error = !name ? 'Введите название категории.' : duplicate ? 'Такая категория уже есть.' : '';
+  const goalInput = document.getElementById('category-goal');
+  const goalValue = goalInput.value.trim();
+  const goal = goalValue === '' ? null : Number(goalValue);
+  const goalError = goalInput.validity.badInput || (goalValue !== '' && (!/^\d+$/.test(goalValue) || !Number.isSafeInteger(goal) || goal <= 0))
+    ? 'Введите целое число больше нуля или очистите поле.' : '';
+  goalInput.setAttribute('aria-invalid', String(Boolean(goalError)));
+  document.getElementById('category-goal-error').textContent = goalError;
   categoryName.setAttribute('aria-invalid', String(Boolean(error)));
   document.getElementById('category-error').textContent = error;
   if (error) { categoryName.focus(); return; }
-  categories.push({ id: crypto.randomUUID(), name, goal: null });
+  if (goalError) { goalInput.focus(); return; }
+  categories.push({ id: crypto.randomUUID(), name, goal });
   save();
   categoryForm.reset();
   render();
