@@ -293,6 +293,7 @@ function render() {
   activeCategory.value = active?.categoryId ?? defaultCategory.id;
   activeCategory.disabled = !active;
   const categoryList = document.getElementById('category-list');
+  const goalDrafts = new Map(Array.from(categoryList.querySelectorAll('input'), input => [input.id, input.value]));
   categoryList.replaceChildren();
   for (const category of categories) {
     const item = document.createElement('li');
@@ -316,7 +317,7 @@ function render() {
     input.id = label.htmlFor;
     input.type = 'text';
     input.inputMode = 'numeric';
-    input.value = category.goal ? String(category.goal) : '';
+    input.value = goalDrafts.get(input.id) ?? (category.goal ? String(category.goal) : '');
     const hint = document.createElement('p');
     hint.id = `goal-hint-${category.id}`;
     hint.className = 'goal-hint';
