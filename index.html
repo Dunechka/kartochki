@@ -57,11 +57,11 @@
       </div>
     </section>
     </div>
-    <div id="view-words" class="app-view" hidden>
-      <div class="section-heading"><h2>Слова</h2><button id="add-toggle" class="primary" type="button" aria-expanded="false" aria-controls="add-panel">Добавить слово</button></div>
+    <section id="view-words" class="app-view" aria-labelledby="words-heading" hidden>
+      <div class="section-heading"><h2 id="words-heading">Слова</h2><button id="add-toggle" class="primary" type="button" aria-expanded="false" aria-controls="add-panel">Добавить слово</button></div>
       <div class="words-layout"><div class="word-forms">
     <section id="add-panel" class="panel" hidden aria-labelledby="add-heading">
-      <h2 id="add-heading">Новая карточка</h2>
+      <h3 id="add-heading">Новая карточка</h3>
       <button id="add-close" type="button">Скрыть форму</button>
       <form id="add-form" novalidate>
         <div><label for="word">Слово или фраза</label><input id="word" name="word" lang="en" required aria-describedby="word-error"><p class="error" id="word-error" aria-live="polite"></p></div>
@@ -72,7 +72,7 @@
       </form>
     </section>
     <section id="edit-panel" class="panel edit-panel" aria-labelledby="edit-heading" hidden>
-      <h2 id="edit-heading">Изменить карточку</h2>
+      <h3 id="edit-heading">Изменить карточку</h3>
       <p class="goal-hint">При выборе другой карточки для изменения несохранённый ввод будет потерян.</p>
       <form id="edit-form" novalidate>
         <div><label for="edit-word">Слово или фраза</label><input id="edit-word" lang="en" required aria-describedby="edit-word-error"><p id="edit-word-error" class="error" aria-live="polite"></p></div>
@@ -83,9 +83,9 @@
       </form>
     </section>
     </div>
-    <section class="panel" aria-labelledby="list-heading"><h2 id="list-heading">Мои слова</h2><p id="empty-list">Новые слова появятся здесь.</p><ul id="word-list"></ul></section>
+    <section class="panel" aria-labelledby="list-heading"><h3 id="list-heading">Мои слова</h3><p id="empty-list">Новые слова появятся здесь.</p><ul id="word-list"></ul></section>
     </div>
-    </div>
+    </section>
     <div id="view-categories" class="app-view" hidden>
     <section class="panel categories" aria-labelledby="categories-heading">
       <h2 id="categories-heading">Категории</h2>
