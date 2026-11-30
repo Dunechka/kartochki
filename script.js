@@ -353,6 +353,18 @@ function render() {
     field.append(label, input, hint, error);
     goalForm.append(field, button);
     item.append(heading, stats, goalForms.get(input.id) ?? goalForm);
+    if (category.goal) {
+      const percent = known >= category.goal ? 100 : Math.min(99, Math.round(known / category.goal * 100));
+      const progressLabel = document.createElement('label');
+      progressLabel.htmlFor = `progress-${category.id}`;
+      progressLabel.textContent = `К цели: ${percent}%`;
+      const progress = document.createElement('progress');
+      progress.id = progressLabel.htmlFor;
+      progress.max = 100;
+      progress.value = percent;
+      progress.textContent = `${percent}%`;
+      item.append(progressLabel, progress);
+    }
     if (category.goal && (categoryCards.length < category.goal || known >= category.goal)) {
       const message = document.createElement('p');
       const reached = known >= category.goal;
