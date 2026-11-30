@@ -8,6 +8,9 @@ const hintInput = document.getElementById('hint');
 const hintToggle = document.getElementById('hint-toggle');
 const cardHint = document.getElementById('card-hint');
 const flashcard = document.getElementById('flashcard');
+const previousCard = document.getElementById('previous-card');
+const nextCard = document.getElementById('next-card');
+const cardPosition = document.getElementById('card-position');
 const knownButton = document.getElementById('known');
 const unknownButton = document.getElementById('unknown');
 const list = document.getElementById('word-list');
@@ -265,6 +268,9 @@ function render() {
   }
   const active = cards.find(card => card.id === activeId);
   if (!active?.hint) hintOpen = false;
+  previousCard.disabled = nextCard.disabled = visibleCards.length < 2;
+  cardPosition.hidden = visibleCards.length === 0;
+  cardPosition.textContent = visibleCards.length ? `${visibleCards.findIndex(card => card.id === activeId) + 1} из ${visibleCards.length}` : '';
   hintToggle.disabled = !active?.hint;
   hintToggle.setAttribute('aria-expanded', String(hintOpen));
   cardHint.hidden = !hintOpen;
@@ -577,6 +583,18 @@ function mark(known) {
   save();
   render();
 }
+function moveCard(direction) {
+  const visibleCards = onlyUnknown ? cards.filter(card => !card.known) : cards;
+  if (visibleCards.length < 2) return;
+  const index = visibleCards.findIndex(card => card.id === activeId);
+  activeId = visibleCards[(index + direction + visibleCards.length) % visibleCards.length].id;
+  flipped = false;
+  hintOpen = false;
+  flashcard.classList.remove('is-flipping');
+  render();
+}
+previousCard.addEventListener('click', () => moveCard(-1));
+nextCard.addEventListener('click', () => moveCard(1));
 knownButton.addEventListener('click', () => mark(true));
 unknownButton.addEventListener('click', () => mark(false));
 render();

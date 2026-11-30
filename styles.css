@@ -636,6 +636,10 @@
 }
 
 /* Разделы приложения */
+.card-navigation { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; }
+.card-navigation .flashcard { min-width: 0; overflow-wrap: anywhere; }
+.card-arrow { width: 44px; min-height: 44px; padding: 6px; font-size: 24px; }
+#card-position { margin: 8px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
 .practice-mode { margin-bottom: 12px; }
 .quiz-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .quiz-options button { min-height: 44px; min-width: 0; overflow-wrap: anywhere; text-align: left; }
