@@ -293,7 +293,8 @@ function render() {
   activeCategory.value = active?.categoryId ?? defaultCategory.id;
   activeCategory.disabled = !active;
   const categoryList = document.getElementById('category-list');
-  const goalDrafts = new Map(Array.from(categoryList.querySelectorAll('input'), input => [input.id, input.value]));
+  const goalForms = new Map(Array.from(categoryList.querySelectorAll('.goal-form'), goalForm =>
+    [goalForm.querySelector('input').id, goalForm]));
   categoryList.replaceChildren();
   for (const category of categories) {
     const item = document.createElement('li');
@@ -315,9 +316,11 @@ function render() {
     label.textContent = 'Цель слов';
     const input = document.createElement('input');
     input.id = label.htmlFor;
-    input.type = 'text';
+    input.type = 'number';
+    input.min = '1';
+    input.step = '1';
     input.inputMode = 'numeric';
-    input.value = goalDrafts.get(input.id) ?? (category.goal ? String(category.goal) : '');
+    input.value = category.goal ? String(category.goal) : '';
     const hint = document.createElement('p');
     hint.id = `goal-hint-${category.id}`;
     hint.className = 'goal-hint';
@@ -334,20 +337,22 @@ function render() {
       event.preventDefault();
       const value = input.value.trim();
       const goal = value === '' ? null : Number(value);
-      if (value !== '' && (!/^\d+$/.test(value) || !Number.isSafeInteger(goal) || goal <= 0)) {
+      if (input.validity.badInput || (value !== '' && (!/^\d+$/.test(value) || !Number.isSafeInteger(goal) || goal <= 0))) {
         error.textContent = 'Введите целое число больше нуля или очистите поле.';
         input.setAttribute('aria-invalid', 'true');
         input.focus();
         return;
       }
       category.goal = goal;
+      error.textContent = '';
+      input.setAttribute('aria-invalid', 'false');
       save();
       render();
       document.getElementById(`goal-${category.id}`).focus();
     });
     field.append(label, input, hint, error);
     goalForm.append(field, button);
-    item.append(heading, stats, goalForm);
+    item.append(heading, stats, goalForms.get(input.id) ?? goalForm);
     if (category.goal && (categoryCards.length < category.goal || known >= category.goal)) {
       const message = document.createElement('p');
       const reached = known >= category.goal;
