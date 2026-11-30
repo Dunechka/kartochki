@@ -577,6 +577,56 @@
     }
   }
 
+.about-project {
+  max-width: 680px;
+  margin: 28px auto 0;
+  padding: 18px;
+}
+
+.about-project ul {
+  padding-left: 24px;
+  line-height: 1.55;
+}
+
+.about-project li + li {
+  margin-top: 8px;
+}
+
+.about-project a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-strong);
+  text-underline-offset: 4px;
+}
+
+.about-project a:hover {
+  color: var(--text);
+}
+
+.about-project figure {
+  max-width: 360px;
+  margin: 20px auto 0;
+}
+
+.about-project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image:
+    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+
+.about-project figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+}
+
 /* Разделы приложения */
 .practice-mode { margin-bottom: 12px; }
 .quiz-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -621,7 +671,7 @@ main { width: min(100% - 32px, 1080px); margin: 20px auto; }
   main { margin-top: 16px; }
   .app-header h1 { font-size: 20px; }
   .app-nav { margin-bottom: 12px; gap: 6px; }
-  .practice { padding: 14px; }
+  .practice, .about-project { padding: 14px; }
   .overall-progress { padding: 10px 14px; }
   .flashcard { min-height: 170px; padding: 16px; }
 }
