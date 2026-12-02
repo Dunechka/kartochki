@@ -36,6 +36,24 @@ let cards = [];
 let activeId = null;
 let flipped = false;
 let hintOpen = false;
+let cardMotion = null;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function cancelCardMotion() {
+  if (!cardMotion) return;
+  cardMotion.animation?.cancel();
+  cardMotion = null;
+}
+
+function lockCardControls() {
+  for (const button of [previousCard, nextCard, flashcard, knownButton, unknownButton, hintToggle]) {
+    button.disabled = true;
+  }
+}
+
+reducedMotion.addEventListener('change', () => {
+  if (cardMotion) render();
+});
 
 const viewButtons = document.querySelectorAll('[data-view]');
 const addPanel = document.getElementById('add-panel');
@@ -45,6 +63,7 @@ let quiz = null;
 practiceMode.value = 'cards';
 
 function setPracticeMode(mode) {
+  if (cardMotion) render();
   practiceMode.value = mode;
   document.getElementById('cards-practice').hidden = mode !== 'cards';
   document.getElementById('quiz-practice').hidden = mode !== 'quiz';
@@ -166,6 +185,7 @@ document.getElementById('quiz-add').addEventListener('click', () => {
 });
 
 function showView(name) {
+  if (cardMotion) render();
   for (const view of document.querySelectorAll('.app-view')) {
     view.hidden = view.id !== `view-${name}`;
   }
@@ -258,7 +278,8 @@ function save() {
   }
 }
 
-function render() {
+function render(preserveMotion = false) {
+  if (!preserveMotion) cancelCardMotion();
   renderQuiz();
   const visibleCards = onlyUnknown ? cards.filter(card => !card.known) : cards;
   if (!visibleCards.some(card => card.id === activeId)) {
@@ -566,6 +587,7 @@ reviewMode.addEventListener('change', () => {
   render();
 });
 flashcard.addEventListener('click', () => {
+  if (cardMotion) return;
   flipped = !flipped;
   render();
   triggerFlipAnimation();
@@ -577,21 +599,56 @@ hintToggle.addEventListener('click', () => {
   render();
 });
 function mark(known) {
+  if (cardMotion) return;
   const active = cards.find(card => card.id === activeId);
   if (!active) return;
   active.known = known;
   save();
   render();
 }
-function moveCard(direction) {
+async function moveCard(direction) {
+  if (cardMotion || flashcard.classList.contains('is-flipping')) return;
   const visibleCards = onlyUnknown ? cards.filter(card => !card.known) : cards;
   if (visibleCards.length < 2) return;
   const index = visibleCards.findIndex(card => card.id === activeId);
-  activeId = visibleCards[(index + direction + visibleCards.length) % visibleCards.length].id;
-  flipped = false;
-  hintOpen = false;
-  flashcard.classList.remove('is-flipping');
-  render();
+  const targetId = visibleCards[(index + direction + visibleCards.length) % visibleCards.length].id;
+  const selectTarget = () => {
+    activeId = targetId;
+    flipped = false;
+    hintOpen = false;
+    render(true);
+  };
+  if (reducedMotion.matches || typeof flashcard.animate !== 'function') {
+    selectTarget();
+    return;
+  }
+  const motion = { animation: null };
+  cardMotion = motion;
+  lockCardControls();
+  const center = { transform: 'perspective(900px) translateX(0) translateZ(0) rotateY(0deg)', opacity: 1 };
+  const edge = sign => ({
+    transform: `perspective(900px) translateX(${sign * 60}%) translateZ(-120px) rotateY(${-sign * 35}deg)`,
+    opacity: 0
+  });
+  const timing = { duration: 200, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'both' };
+  try {
+    motion.animation = flashcard.animate([center, edge(-direction)], timing);
+    await motion.animation.finished;
+    if (cardMotion !== motion) return;
+    selectTarget();
+    lockCardControls();
+    motion.animation.cancel();
+    motion.animation = flashcard.animate([edge(direction), center], timing);
+    await motion.animation.finished;
+  } catch (error) {
+    // Отмена анимации отклоняет её обещание завершения.
+    if (error.name !== 'AbortError') console.error(error);
+  } finally {
+    if (cardMotion === motion) {
+      cancelCardMotion();
+      render();
+    }
+  }
 }
 previousCard.addEventListener('click', () => moveCard(-1));
 nextCard.addEventListener('click', () => moveCard(1));
