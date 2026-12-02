@@ -1,23 +1,67 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="scheme-dark bg-surface">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Английский в карточках</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
-    @theme { }
+    @theme {
+      --color-primary: #EBB85C;
+      --color-on-primary: #281900;
+      --color-primary-container: #59421A;
+      --color-on-primary-container: #FFDEA6;
+      --color-secondary: #D9C3A1;
+      --color-on-secondary: #3C2E16;
+      --color-surface: #0D0F14;
+      --color-background-glow: #5C7CFA;
+      --color-navigation: #1C2230;
+      --color-navigation-hover: #252D3F;
+      --color-surface-container: #231F18;
+      --color-surface-container-high: #2E2922;
+      --color-on-surface: #EDE1D4;
+      --color-on-surface-variant: #D0C4B4;
+      --color-outline: #9A8E7F;
+      --color-error: #FFB4AB;
+      --color-error-container: #5F1410;
+      --color-on-error-container: #FFDAD6;
+      --color-success: #A4D5AC;
+      --color-success-container: #183D24;
+      --color-on-success-container: #BFEFC5;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --text-display: 3.5rem;
+      --text-display--line-height: 1.15;
+      --text-headline: 2rem;
+      --text-headline--line-height: 1.25;
+      --text-title: 1.375rem;
+      --text-title--line-height: 1.3;
+      --text-title-small: 1.25rem;
+      --text-title-small--line-height: 1.3;
+      --text-body: 1rem;
+      --text-body--line-height: 1.5;
+      --text-label: 0.875rem;
+      --text-label--line-height: 1.5;
+      --radius-xs: 4px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 28px;
+      --shadow-level-0: 0 0 0 transparent;
+      --shadow-level-1: 0 1px 3px rgb(0 0 0 / 30%), 0 1px 2px rgb(0 0 0 / 15%);
+      --shadow-level-2: 0 2px 6px rgb(0 0 0 / 30%), 0 2px 4px rgb(0 0 0 / 15%);
+      --shadow-level-3: 0 4px 8px rgb(0 0 0 / 30%), 0 4px 6px rgb(0 0 0 / 15%);
+    }
   </style>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body>
-  <main>
-    <header class="app-header"><h1>Английский в карточках</h1></header>
-    <nav class="app-nav" aria-label="Разделы">
-      <button type="button" data-view="learn" aria-controls="view-learn" aria-current="page">Учить</button>
-      <button type="button" data-view="words" aria-controls="view-words">Слова</button>
-      <button type="button" data-view="categories" aria-controls="view-categories">Категории</button>
+<body class="m-0 min-h-dvh bg-surface bg-[radial-gradient(circle_at_12%_0%,color-mix(in_srgb,var(--color-primary)_14%,transparent),transparent_42%),radial-gradient(circle_at_88%_12%,color-mix(in_srgb,var(--color-background-glow)_12%,transparent),transparent_45%)] font-sans text-body text-on-surface">
+  <main class="mx-auto my-6 w-[calc(100%_-_32px)] max-w-[1080px] max-[420px]:mt-4">
+    <header class="app-header mb-4 border-0 p-0"><h1 class="m-0 text-title font-bold text-on-surface max-[420px]:text-title-small">Английский в карточках</h1></header>
+    <nav class="app-nav mb-4 grid grid-cols-3 gap-2" aria-label="Разделы">
+      <button class="min-h-12! min-w-11! rounded-md! border! border-outline! bg-navigation! px-2! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:translate-y-0! hover:enabled:bg-navigation-hover! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! aria-[current=page]:border-primary! aria-[current=page]:bg-primary! aria-[current=page]:text-on-primary!" type="button" data-view="learn" aria-controls="view-learn" aria-current="page">Учить</button>
+      <button class="min-h-12! min-w-11! rounded-md! border! border-outline! bg-navigation! px-2! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:translate-y-0! hover:enabled:bg-navigation-hover! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! aria-[current=page]:border-primary! aria-[current=page]:bg-primary! aria-[current=page]:text-on-primary!" type="button" data-view="words" aria-controls="view-words">Слова</button>
+      <button class="min-h-12! min-w-11! rounded-md! border! border-outline! bg-navigation! px-2! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:translate-y-0! hover:enabled:bg-navigation-hover! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! aria-[current=page]:border-primary! aria-[current=page]:bg-primary! aria-[current=page]:text-on-primary!" type="button" data-view="categories" aria-controls="view-categories">Категории</button>
     </nav>
     <p id="storage-message" class="error" role="status"></p>
     <div id="view-learn" class="app-view">

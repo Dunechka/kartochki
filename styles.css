@@ -1,8 +1,4 @@
 :root {
-    color-scheme: dark;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    color: #f3efe8;
-    background: #0d0f14;
     --bg: #0d0f14;
     --surface: #151922;
     --surface-elevated: #1c2230;
@@ -21,36 +17,7 @@
     box-sizing: border-box;
   }
   
-  body {
-    margin: 0;
-    min-height: 100dvh;
-    background:
-      radial-gradient(circle at 12% 0%, rgba(232, 181, 92, 0.14), transparent 42%),
-      radial-gradient(circle at 88% 12%, rgba(92, 124, 250, 0.12), transparent 45%),
-      var(--bg);
-  }
   
-  main {
-    width: min(100% - 32px, 720px);
-    margin: 40px auto;
-  }
-  
-  header {
-    margin-bottom: 28px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--border);
-  }
-  
-  h1 {
-    font-size: clamp(28px, 5vw, 40px);
-    line-height: 1.12;
-    margin: 8px 0 12px;
-    letter-spacing: -0.025em;
-    background: linear-gradient(120deg, #fff8eb 20%, var(--accent-strong) 85%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
   
   h2,
   #add-heading,
@@ -65,7 +32,6 @@
     line-height: 1.55;
   }
   
-  header > p,
   footer,
   #empty-list {
     color: var(--muted);
@@ -553,10 +519,6 @@
   }
   
   @media (max-width: 420px) {
-    main {
-      margin-top: 24px;
-    }
-  
     .panel,
     .practice {
       padding: 18px;
@@ -652,12 +614,6 @@
   .quiz-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 [hidden] { display: none !important; }
-main { width: min(100% - 32px, 1080px); margin: 20px auto; }
-.app-header { margin: 0 0 12px; padding: 0; border: 0; }
-.app-header h1 { font-size: 22px; margin: 0; line-height: 1.3; }
-.app-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
-.app-nav button { padding: 10px 8px; }
-.app-nav [aria-current="page"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 #storage-message:not(:empty) { margin-bottom: 16px; }
 #view-learn { max-width: 680px; margin-inline: auto; }
 .overall-progress { padding: 12px 16px; margin-bottom: 12px; box-shadow: none; }
@@ -680,9 +636,6 @@ main { width: min(100% - 32px, 1080px); margin: 20px auto; }
   .words-layout:has(.word-forms > :not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (max-width: 420px) {
-  main { margin-top: 16px; }
-  .app-header h1 { font-size: 20px; }
-  .app-nav { margin-bottom: 12px; gap: 6px; }
   .practice, .about-project { padding: 14px; }
   .overall-progress { padding: 10px 14px; }
   .flashcard { min-height: 170px; padding: 16px; }
