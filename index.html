@@ -65,10 +65,10 @@
     </nav>
     <p id="storage-message" class="error" role="status"></p>
     <div id="view-learn" class="app-view">
-    <section class="panel overall-progress" aria-labelledby="progress-heading">
-      <h2 id="progress-heading">Общий прогресс</h2>
-      <p id="overall-count" role="status">Знаю 0 из 0 · 0%</p>
-      <progress id="overall-progress" max="100" value="0" aria-labelledby="progress-heading overall-count"></progress>
+    <section class="overall-progress mb-4 min-w-0 rounded-lg border border-outline bg-surface-container px-4 py-2 shadow-level-0" aria-labelledby="progress-heading">
+      <h2 id="progress-heading" class="m-0! mb-2! text-label! font-semibold tracking-normal! text-on-surface-variant">Общий прогресс</h2>
+      <p id="overall-count" class="m-0 mb-2 wrap-anywhere text-label font-semibold leading-normal! text-on-surface" role="status">Знаю 0 из 0 · 0%</p>
+      <progress id="overall-progress" class="block h-2 w-full overflow-hidden rounded-xs border-0 bg-surface-container-high accent-primary [&::-webkit-progress-bar]:rounded-xs [&::-webkit-progress-bar]:bg-surface-container-high [&::-webkit-progress-value]:rounded-xs [&::-webkit-progress-value]:bg-primary [&::-moz-progress-bar]:rounded-xs [&::-moz-progress-bar]:bg-primary" max="100" value="0" aria-labelledby="progress-heading overall-count"></progress>
     </section>
     <div class="practice-mode"><label for="practice-mode">Способ обучения</label><select id="practice-mode"><option value="cards">Карточки</option><option value="quiz">Квиз</option></select></div>
     <section id="cards-practice" class="practice" aria-labelledby="practice-heading">
