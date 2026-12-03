@@ -326,23 +326,28 @@ function render(preserveMotion = false) {
   categoryList.replaceChildren();
   for (const category of categories) {
     const item = document.createElement('li');
+    item.className = 'min-w-0 wrap-anywhere py-4';
     const heading = document.createElement('h3');
+    heading.className = 'mb-2 mt-0 wrap-anywhere text-body font-bold text-card-gold-light';
     heading.textContent = category.name;
     const categoryCards = cards.filter(card => card.categoryId === category.id);
     const known = categoryCards.filter(card => card.known).length;
     const stats = document.createElement('p');
-    stats.className = 'category-stats';
+    stats.className = 'category-stats mb-4 mt-0 wrap-anywhere text-body text-on-surface-variant';
     stats.setAttribute('role', 'status');
     stats.textContent = `Добавлено: ${categoryCards.length} · Знаю: ${known} · ` +
       (category.goal ? `Цель: ${category.goal} · До цели: ${Math.max(category.goal - known, 0)}` : 'Цель не задана');
     const goalForm = document.createElement('form');
-    goalForm.className = 'goal-form';
+    goalForm.className = 'goal-form grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-4! max-[420px]:grid-cols-1';
     goalForm.noValidate = true;
     const field = document.createElement('div');
+    field.className = 'min-w-0';
     const label = document.createElement('label');
+    label.className = 'mb-2! block wrap-anywhere text-label! font-semibold text-on-surface!';
     label.htmlFor = `goal-${category.id}`;
     label.textContent = 'Цель слов';
     const input = document.createElement('input');
+    input.className = 'min-h-12! min-w-0! w-full! max-w-full! rounded-md! border! border-outline! bg-surface! px-4! py-2! text-body! text-card-text! hover:border-card-text/28! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! aria-invalid:border-mark-error! aria-invalid:shadow-field-error!';
     input.id = label.htmlFor;
     input.type = 'number';
     input.min = '1';
@@ -351,14 +356,15 @@ function render(preserveMotion = false) {
     input.value = category.goal ? String(category.goal) : '';
     const hint = document.createElement('p');
     hint.id = `goal-hint-${category.id}`;
-    hint.className = 'goal-hint';
+    hint.className = 'goal-hint mt-2 mb-0 wrap-anywhere text-label text-on-surface-variant';
     hint.textContent = 'Пустое поле — без цели.';
     const error = document.createElement('p');
     error.id = `goal-error-${category.id}`;
-    error.className = 'error';
+    error.className = 'error mt-2! mb-0 wrap-anywhere text-label! text-error! empty:hidden';
     error.setAttribute('aria-live', 'polite');
     input.setAttribute('aria-describedby', `${hint.id} ${error.id}`);
     const button = document.createElement('button');
+    button.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! mt-8 max-[420px]:mt-0';
     button.type = 'submit';
     button.textContent = 'Сохранить цель';
     goalForm.addEventListener('submit', event => {
@@ -384,9 +390,11 @@ function render(preserveMotion = false) {
     if (category.goal) {
       const percent = known >= category.goal ? 100 : Math.min(99, Math.round(known / category.goal * 100));
       const progressLabel = document.createElement('label');
+      progressLabel.className = 'mb-2! block wrap-anywhere text-label! font-semibold text-on-surface! mt-4';
       progressLabel.htmlFor = `progress-${category.id}`;
       progressLabel.textContent = `К цели: ${percent}%`;
       const progress = document.createElement('progress');
+      progress.className = 'mt-2 block h-3 w-full overflow-hidden rounded-sm border-0 bg-card-track accent-card-gold-light [&::-webkit-progress-bar]:bg-card-track [&::-webkit-progress-value]:bg-card-gold-light [&::-moz-progress-bar]:bg-card-gold-light';
       progress.id = progressLabel.htmlFor;
       progress.max = 100;
       progress.value = percent;
@@ -396,7 +404,7 @@ function render(preserveMotion = false) {
     if (category.goal && (categoryCards.length < category.goal || known >= category.goal)) {
       const message = document.createElement('p');
       const reached = known >= category.goal;
-      message.className = reached ? 'category-message goal-reached' : 'category-message goal-shortage';
+      message.className = reached ? 'category-message goal-reached mt-4 mb-0 wrap-anywhere rounded-md border border-card-green/32 bg-card-green/14 px-4 py-2 text-label text-on-success-container' : 'category-message goal-shortage mt-4 mb-0 wrap-anywhere rounded-md border border-card-gold/30 bg-card-gold/14 px-4 py-2 text-label text-card-gold-light';
       message.setAttribute('role', 'status');
       message.textContent = reached ? 'Цель достигнута' : `Добавьте ещё ${category.goal - categoryCards.length}`;
       item.append(message);
@@ -418,14 +426,14 @@ function render(preserveMotion = false) {
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'word-item';
+    button.className = 'word-item min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-transparent! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-card-text/4! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! flex w-full! items-center justify-between gap-4 border-0! text-left! aria-[current=true]:bg-card-gold/12! aria-[current=true]:shadow-word-selected!';
     button.setAttribute('aria-current', String(card.id === activeId));
     const label = document.createElement('span');
-    label.className = 'word-label';
+    label.className = 'word-label min-w-0 wrap-anywhere font-semibold';
     label.lang = 'en';
     label.textContent = card.word;
     const status = document.createElement('span');
-    status.className = 'word-status';
+    status.className = 'word-status shrink-0 rounded-xl bg-card-text/6 px-2 py-0 text-label font-semibold text-on-surface-variant in-[[aria-current=true]]:bg-card-gold/16 in-[[aria-current=true]]:text-card-gold-light';
     status.textContent = card.known ? 'Знаю' : 'Не знаю';
     button.append(label, status);
     button.addEventListener('click', () => {
@@ -439,8 +447,9 @@ function render(preserveMotion = false) {
     });
     item.append(button);
     const actions = document.createElement('div');
-    actions.className = 'word-actions';
+    actions.className = 'word-actions flex flex-wrap gap-2 px-4 pb-4 pt-2';
     const editButton = document.createElement('button');
+    editButton.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45!';
     editButton.type = 'button';
     editButton.id = `edit-button-${card.id}`;
     editButton.textContent = 'Изменить';
@@ -448,6 +457,7 @@ function render(preserveMotion = false) {
     editButton.addEventListener('click', () => openEditor(card));
     actions.append(editButton);
     const deleteButton = document.createElement('button');
+    deleteButton.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45!';
     deleteButton.type = 'button';
     deleteButton.textContent = 'Удалить';
     deleteButton.setAttribute('aria-label', `Удалить: ${card.word}`);
