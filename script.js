@@ -120,7 +120,7 @@ function renderQuiz() {
   question.options.forEach((text, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = "min-h-12! min-w-11! rounded-md! border! border-outline! bg-surface-container-high! bg-none! px-4! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:transform-none! hover:enabled:border-primary! hover:enabled:bg-primary-container! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! disabled:cursor-default! disabled:transform-none! min-w-0! wrap-anywhere text-left! disabled:opacity-100! [&.quiz-correct]:border-success! [&.quiz-correct]:bg-success-container! [&.quiz-correct]:text-on-success-container! [&.quiz-wrong]:border-error! [&.quiz-wrong]:bg-error-container! [&.quiz-wrong]:text-on-error-container!";
+    button.className = "min-h-12! min-w-11! rounded-md! border! border-outline! bg-surface-container-high! bg-none! px-4! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:transform-none! hover:enabled:border-primary! hover:enabled:bg-primary-container! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! disabled:cursor-default! disabled:transform-none! min-w-0! wrap-anywhere text-left! disabled:opacity-100! [&.quiz-correct]:border-success! [&.quiz-correct]:bg-success-container! [&.quiz-correct]:text-on-success-container! [&.quiz-wrong]:border-error! [&.quiz-wrong]:bg-error-container! [&.quiz-wrong]:text-on-error-container! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!";
     const correct = translationKey(text) === translationKey(question.translation);
     const answered = question.answer !== null;
     button.textContent = text;
@@ -364,7 +364,7 @@ function render(preserveMotion = false) {
     error.setAttribute('aria-live', 'polite');
     input.setAttribute('aria-describedby', `${hint.id} ${error.id}`);
     const button = document.createElement('button');
-    button.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! mt-8 max-[420px]:mt-0';
+    button.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! mt-8 max-[420px]:mt-0 cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
     button.type = 'submit';
     button.textContent = 'Сохранить цель';
     goalForm.addEventListener('submit', event => {
@@ -426,7 +426,7 @@ function render(preserveMotion = false) {
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'word-item min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-transparent! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-card-text/4! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! flex w-full! items-center justify-between gap-4 border-0! text-left! aria-[current=true]:bg-card-gold/12! aria-[current=true]:shadow-word-selected!';
+    button.className = 'word-item min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-transparent! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-card-text/4! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! flex w-full! items-center justify-between gap-4 border-0! text-left! aria-[current=true]:bg-card-gold/12! aria-[current=true]:shadow-word-selected! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
     button.setAttribute('aria-current', String(card.id === activeId));
     const label = document.createElement('span');
     label.className = 'word-label min-w-0 wrap-anywhere font-semibold';
@@ -449,7 +449,7 @@ function render(preserveMotion = false) {
     const actions = document.createElement('div');
     actions.className = 'word-actions flex flex-wrap gap-2 px-4 pb-4 pt-2';
     const editButton = document.createElement('button');
-    editButton.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45!';
+    editButton.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
     editButton.type = 'button';
     editButton.id = `edit-button-${card.id}`;
     editButton.textContent = 'Изменить';
@@ -457,7 +457,7 @@ function render(preserveMotion = false) {
     editButton.addEventListener('click', () => openEditor(card));
     actions.append(editButton);
     const deleteButton = document.createElement('button');
-    deleteButton.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45!';
+    deleteButton.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
     deleteButton.type = 'button';
     deleteButton.textContent = 'Удалить';
     deleteButton.setAttribute('aria-label', `Удалить: ${card.word}`);
