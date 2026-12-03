@@ -120,15 +120,16 @@ function renderQuiz() {
   question.options.forEach((text, index) => {
     const button = document.createElement('button');
     button.type = 'button';
+    button.className = "min-h-12! min-w-11! rounded-md! border! border-outline! bg-surface-container-high! bg-none! px-4! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:transform-none! hover:enabled:border-primary! hover:enabled:bg-primary-container! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! disabled:cursor-default! disabled:transform-none! min-w-0! wrap-anywhere text-left! disabled:opacity-100! [&.quiz-correct]:border-success! [&.quiz-correct]:bg-success-container! [&.quiz-correct]:text-on-success-container! [&.quiz-wrong]:border-error! [&.quiz-wrong]:bg-error-container! [&.quiz-wrong]:text-on-error-container!";
     const correct = translationKey(text) === translationKey(question.translation);
     const answered = question.answer !== null;
     button.textContent = text;
     button.disabled = answered;
     if (answered && correct) {
-      button.className = 'quiz-correct';
+      button.classList.add('quiz-correct');
       button.textContent += ' — Верно';
     } else if (answered && question.answer === index) {
-      button.className = 'quiz-wrong';
+      button.classList.add('quiz-wrong');
       button.textContent += ' — Неверно';
     }
     button.addEventListener('click', () => {
