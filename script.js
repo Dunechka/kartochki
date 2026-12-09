@@ -426,14 +426,14 @@ function render(preserveMotion = false) {
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'word-item min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-transparent! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-card-text/4! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! flex w-full! items-center justify-between gap-4 border-0! text-left! aria-[current=true]:bg-card-gold/12! aria-[current=true]:shadow-word-selected! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
+    button.className = 'word-item min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-transparent! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-card-text/4! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! flex w-full! flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 border-0! text-left! aria-[current=true]:bg-card-gold/12! aria-[current=true]:shadow-word-selected! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
     button.setAttribute('aria-current', String(card.id === activeId));
     const label = document.createElement('span');
-    label.className = 'word-label min-w-0 wrap-anywhere font-semibold';
+    label.className = 'word-label min-w-0 max-w-full wrap-anywhere font-semibold';
     label.lang = 'en';
     label.textContent = card.word;
     const status = document.createElement('span');
-    status.className = 'word-status shrink-0 rounded-xl bg-card-text/6 px-2 py-0 text-label font-semibold text-on-surface-variant in-[[aria-current=true]]:bg-card-gold/16 in-[[aria-current=true]]:text-card-gold-light';
+    status.className = 'word-status max-w-full shrink-0 wrap-anywhere rounded-xl bg-card-text/6 px-2 py-0 text-label font-semibold text-on-surface-variant in-[[aria-current=true]]:bg-card-gold/16 in-[[aria-current=true]]:text-card-gold-light';
     status.textContent = card.known ? 'Знаю' : 'Не знаю';
     button.append(label, status);
     button.addEventListener('click', () => {
@@ -447,7 +447,7 @@ function render(preserveMotion = false) {
     });
     item.append(button);
     const actions = document.createElement('div');
-    actions.className = 'word-actions flex flex-wrap gap-2 px-4 pb-4 pt-2';
+    actions.className = 'word-actions grid min-w-0 grid-cols-1 gap-2 px-4 pb-4 pt-2 sm:flex sm:flex-wrap';
     const editButton = document.createElement('button');
     editButton.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
     editButton.type = 'button';
