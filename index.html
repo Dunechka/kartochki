@@ -95,7 +95,7 @@
 <body class="m-0 min-h-dvh bg-surface bg-[radial-gradient(circle_at_12%_0%,color-mix(in_srgb,var(--color-primary)_14%,transparent),transparent_42%),radial-gradient(circle_at_88%_12%,color-mix(in_srgb,var(--color-background-glow)_12%,transparent),transparent_45%)] font-sans text-body text-on-surface">
   <main class="mx-auto my-4 w-[calc(100%_-_32px)] min-w-0 max-w-[1080px] sm:my-6 md:w-[calc(100%_-_48px)] lg:w-[calc(100%_-_64px)]">
     <header class="app-header mb-4 min-w-0 border-0 p-0"><h1 class="m-0 wrap-anywhere text-title-small font-bold text-on-surface sm:text-title">Английский в карточках</h1></header>
-    <nav class="app-nav mb-4 grid min-w-0 grid-cols-3 gap-2 [&>button]:wrap-anywhere sm:gap-4" aria-label="Разделы">
+    <nav class="app-nav mb-4 grid min-w-0 grid-cols-[minmax(44px,1fr)_minmax(44px,1fr)_minmax(max-content,1fr)] gap-2 [&>button]:whitespace-nowrap sm:grid-cols-3 sm:gap-4" aria-label="Разделы">
       <button class="min-h-12! min-w-11! rounded-md! border! border-outline! bg-navigation! px-2! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:translate-y-0! hover:enabled:bg-navigation-hover! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! aria-[current=page]:border-primary! aria-[current=page]:bg-primary! aria-[current=page]:text-on-primary! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!" type="button" data-view="learn" aria-controls="view-learn" aria-current="page">Учить</button>
       <button class="min-h-12! min-w-11! rounded-md! border! border-outline! bg-navigation! px-2! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:translate-y-0! hover:enabled:bg-navigation-hover! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! aria-[current=page]:border-primary! aria-[current=page]:bg-primary! aria-[current=page]:text-on-primary! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!" type="button" data-view="words" aria-controls="view-words">Слова</button>
       <button class="min-h-12! min-w-11! rounded-md! border! border-outline! bg-navigation! px-2! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:translate-y-0! hover:enabled:bg-navigation-hover! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! aria-[current=page]:border-primary! aria-[current=page]:bg-primary! aria-[current=page]:text-on-primary! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!" type="button" data-view="categories" aria-controls="view-categories">Категории</button>
@@ -178,8 +178,8 @@
     <section class="min-w-0 rounded-lg border border-card-outline bg-[image:var(--background-image-progress-panel)] p-4 shadow-form-panel sm:p-6" aria-labelledby="list-heading"><h3 id="list-heading" class="m-0! mb-4! wrap-anywhere text-title-small! font-bold tracking-normal! text-card-text">Мои слова</h3><p id="empty-list" class="mt-2 mb-0 wrap-anywhere text-label text-on-surface-variant">Новые слова появятся здесь.</p><ul id="word-list" class="m-0 min-w-0 list-none p-0 [&>li]:min-w-0 [&>li+li]:border-t [&>li+li]:border-card-outline"></ul></section>
     </div>
     </section>
-    <div id="view-categories" class="app-view mx-auto max-w-[720px]" hidden>
-    <section class="categories mb-6 min-w-0 rounded-lg border border-card-outline bg-[image:var(--background-image-progress-panel)] p-6 shadow-form-panel max-[420px]:p-4" aria-labelledby="categories-heading">
+    <div id="view-categories" class="app-view mx-auto min-w-0 max-w-[720px]" hidden>
+    <section class="categories mb-6 min-w-0 rounded-lg border border-card-outline bg-[image:var(--background-image-progress-panel)] p-4 shadow-form-panel sm:p-6" aria-labelledby="categories-heading">
       <h2 id="categories-heading" class="m-0! mb-4! wrap-anywhere text-title-small! font-bold tracking-normal! text-card-text">Категории</h2>
       <p class="goal-hint mt-2 mb-0 wrap-anywhere text-label text-on-surface-variant">Базовые темы уже доступны в списках выбора категории. Можно создать свою.</p>
       <h3 class="m-0! mt-6! mb-4! wrap-anywhere text-title-small! font-bold tracking-normal! text-card-text">Своя категория</h3>
@@ -189,7 +189,7 @@
         <button type="submit" class="min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!">Создать категорию</button>
       </form>
       <h3 class="m-0! mt-6! mb-4! wrap-anywhere text-title-small! font-bold tracking-normal! text-card-text">Мои категории</h3>
-      <ul id="category-list" aria-label="Мои категории" class="m-0 list-none p-0 [&>li+li]:border-t [&>li+li]:border-card-outline mt-4!"></ul>
+      <ul id="category-list" aria-label="Мои категории" class="m-0 min-w-0 list-none p-0 [&>li+li]:border-t [&>li+li]:border-card-outline mt-4!"></ul>
     </section>
     </div>
     <section class="panel about-project mx-auto mt-8 min-w-0 max-w-[680px] rounded-lg border border-card-outline bg-[image:var(--background-image-progress-panel)] p-4 text-card-text shadow-form-panel sm:p-6" aria-labelledby="about-heading">

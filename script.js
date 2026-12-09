@@ -338,7 +338,7 @@ function render(preserveMotion = false) {
     stats.textContent = `Добавлено: ${categoryCards.length} · Знаю: ${known} · ` +
       (category.goal ? `Цель: ${category.goal} · До цели: ${Math.max(category.goal - known, 0)}` : 'Цель не задана');
     const goalForm = document.createElement('form');
-    goalForm.className = 'goal-form grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-4! max-[420px]:grid-cols-1';
+    goalForm.className = 'goal-form grid min-w-0 grid-cols-1 items-start gap-4! sm:grid-cols-[minmax(0,1fr)_auto]';
     goalForm.noValidate = true;
     const field = document.createElement('div');
     field.className = 'min-w-0';
@@ -364,7 +364,7 @@ function render(preserveMotion = false) {
     error.setAttribute('aria-live', 'polite');
     input.setAttribute('aria-describedby', `${hint.id} ${error.id}`);
     const button = document.createElement('button');
-    button.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! mt-8 max-[420px]:mt-0 cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
+    button.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! mt-0 sm:mt-8 cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
     button.type = 'submit';
     button.textContent = 'Сохранить цель';
     goalForm.addEventListener('submit', event => {
