@@ -619,7 +619,9 @@ function mark(known) {
   if (!active) return;
   active.known = known;
   save();
+  const restoreReviewFocus = document.activeElement === knownButton;
   render();
+  if (restoreReviewFocus && knownButton.disabled) reviewMode.focus();
 }
 async function moveCard(direction) {
   if (cardMotion || flashcard.classList.contains('is-flipping')) return;
@@ -637,6 +639,7 @@ async function moveCard(direction) {
     selectTarget();
     return;
   }
+  const focusedArrow = [previousCard, nextCard].includes(document.activeElement) ? document.activeElement : null;
   const motion = { animation: null };
   cardMotion = motion;
   lockCardControls();
@@ -662,6 +665,10 @@ async function moveCard(direction) {
     if (cardMotion === motion) {
       cancelCardMotion();
       render();
+      if (focusedArrow && !focusedArrow.disabled &&
+          (document.activeElement === document.body || document.activeElement === focusedArrow)) {
+        focusedArrow.focus({ preventScroll: true });
+      }
     }
   }
 }
