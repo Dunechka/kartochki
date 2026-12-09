@@ -67,18 +67,21 @@ let hintOpen = false;
 let cardMotion = null;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// Отменяет текущую анимацию смены карточки.
 function cancelCardMotion() {
   if (!cardMotion) return;
   cardMotion.animation?.cancel();
   cardMotion = null;
 }
 
+// Блокирует кнопки карточки на время анимации.
 function lockCardControls() {
   for (const button of [previousCard, nextCard, flashcard, knownButton, unknownButton, hintToggle]) {
     button.disabled = true;
   }
 }
 
+// Учитывает изменение настройки уменьшения движения.
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) flashcard.classList.remove('is-flipping');
   if (cardMotion) render();
@@ -91,6 +94,7 @@ const practiceMode = document.getElementById('practice-mode');
 let quiz = null;
 practiceMode.value = 'cards';
 
+// Переключает режим тренировки и обновляет тест.
 function setPracticeMode(mode) {
   if (cardMotion) render();
   practiceMode.value = mode;
@@ -99,6 +103,7 @@ function setPracticeMode(mode) {
   renderQuiz();
 }
 
+// Возвращает перемешанную копию списка.
 function shuffled(items) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -108,23 +113,31 @@ function shuffled(items) {
   return result;
 }
 
+// Убирает крайние пробелы и приводит перевод к нижнему регистру.
 function translationKey(text) {
   return text.trim().toLocaleLowerCase('ru');
 }
 
+// Возвращает список переводов без повторов.
 function quizTranslations() {
+  // Сопоставляет нормализованный перевод с исходным текстом.
   return [...new Map(cards.map(card => [translationKey(card.translation), card.translation])).values()];
 }
 
+// Возвращает строку с данными словаря для отслеживания изменений.
 function quizDictionary() {
+  // Собирает данные карточки для сравнения версий словаря.
   return JSON.stringify(cards.map(({ id, word, translation, hint }) => [id, word, translation, hint]));
 }
 
+// Возвращает вопросы с неправильными ответами.
 function quizMistakes() {
+  // Отбирает вопросы, на которые дан неправильный ответ.
   return quiz.questions.filter(question => question.answer !== null &&
     translationKey(question.options[question.answer]) !== translationKey(question.translation));
 }
 
+// Обновляет вопросы, варианты ответов и результат теста.
 function renderQuiz() {
   const enough = quizTranslations().length >= 4;
   document.getElementById('quiz-start').disabled = !enough;
@@ -146,6 +159,7 @@ function renderQuiz() {
   document.getElementById('quiz-word').textContent = question.word;
   const options = document.getElementById('quiz-options');
   options.replaceChildren();
+  // Создаёт кнопку для каждого варианта ответа.
   question.options.forEach((text, index) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -161,6 +175,7 @@ function renderQuiz() {
       button.classList.add('quiz-wrong');
       button.textContent += ' — Неверно';
     }
+    // Сохраняет выбранный ответ и показывает результат проверки.
     button.addEventListener('click', () => {
       if (question.answer !== null) return;
       question.answer = index;
@@ -178,15 +193,19 @@ function renderQuiz() {
   next.textContent = quiz.index === quiz.questions.length - 1 ? 'Итог' : 'Далее';
 }
 
+// Переключает тренировку в выбранный режим.
 practiceMode.addEventListener('change', () => setPracticeMode(practiceMode.value));
+// Начинает новый раунд теста по переданным карточкам.
 function startQuiz(roundCards = cards) {
   const translations = quizTranslations();
   if (translations.length < 4 || !roundCards.length) return;
   document.getElementById('quiz-reset-message').textContent = '';
   quiz = {
     dictionary: quizDictionary(),
+    // Создаёт вопрос теста из карточки.
     questions: shuffled(roundCards).map(card => ({
       id: card.id, word: card.word, translation: card.translation, answer: null,
+      // Отбирает переводы, отличающиеся от правильного ответа.
       options: shuffled([card.translation, ...shuffled(translations.filter(text =>
         translationKey(text) !== translationKey(card.translation))).slice(0, 3)])
     })),
@@ -195,13 +214,19 @@ function startQuiz(roundCards = cards) {
   renderQuiz();
   document.getElementById('quiz-word').focus();
 }
+// Запускает первый раунд теста.
 document.getElementById('quiz-start').addEventListener('click', () => startQuiz());
+// Запускает новый раунд теста.
 document.getElementById('quiz-new').addEventListener('click', () => startQuiz());
+// Запускает повторение вопросов с ошибками.
 document.getElementById('quiz-repeat').addEventListener('click', () => {
   if (!quiz?.finished) return;
+  // Получает идентификатор карточки из вопроса с ошибкой.
   const ids = new Set(quizMistakes().map(question => question.id));
+  // Отбирает карточки для повторения ошибок.
   startQuiz(cards.filter(card => ids.has(card.id)));
 });
+// Показывает следующий вопрос или итог теста.
 document.getElementById('quiz-next').addEventListener('click', () => {
   if (!quiz || quiz.finished || quiz.questions[quiz.index].answer === null) return;
   if (quiz.index === quiz.questions.length - 1) quiz.finished = true;
@@ -209,11 +234,13 @@ document.getElementById('quiz-next').addEventListener('click', () => {
   renderQuiz();
   document.getElementById(quiz.finished ? 'quiz-result' : 'quiz-word').focus();
 });
+// Открывает добавление слова из теста.
 document.getElementById('quiz-add').addEventListener('click', () => {
   showView('words');
   showAdd(true);
 });
 
+// Показывает выбранный раздел страницы.
 function showView(name) {
   if (cardMotion) render();
   for (const view of document.querySelectorAll('.app-view')) {
@@ -226,6 +253,7 @@ function showView(name) {
   window.scrollTo(0, 0);
 }
 
+// Открывает или закрывает форму добавления слова.
 function showAdd(open) {
   addPanel.hidden = !open;
   addToggle.setAttribute('aria-expanded', String(open));
@@ -234,15 +262,20 @@ function showAdd(open) {
 }
 
 for (const button of viewButtons) {
+  // Открывает раздел, указанный на кнопке.
   button.addEventListener('click', () => showView(button.dataset.view));
 }
+// Переключает видимость формы добавления слова.
 addToggle.addEventListener('click', () => showAdd(addPanel.hidden));
+// Закрывает форму добавления слова.
 document.getElementById('add-close').addEventListener('click', () => showAdd(false));
+// Открывает добавление слова из тренировки.
 document.getElementById('practice-add').addEventListener('click', () => {
   showView('words');
   showAdd(true);
 });
 
+// Запускает анимацию переворота карточки.
 function triggerFlipAnimation() {
   flashcard.classList.remove('is-flipping');
   if (reducedMotion.matches) return;
@@ -251,6 +284,7 @@ function triggerFlipAnimation() {
 }
 
 for (const eventName of ['animationend', 'animationcancel']) {
+  // Убирает признак переворота после завершения или отмены анимации.
   flashcard.addEventListener(eventName, () => {
     flashcard.classList.remove('is-flipping');
   });
@@ -278,12 +312,14 @@ try {
     }
   }
   const ids = new Set();
+  // Отбирает корректные сохранённые карточки без повторных идентификаторов.
   cards = savedCards.filter(card => {
     if (!card || typeof card.id !== 'string' || ids.has(card.id) ||
         typeof card.word !== 'string' || !card.word.trim() ||
         typeof card.translation !== 'string' || !card.translation.trim()) return false;
     ids.add(card.id);
     return true;
+  // Подготавливает сохранённую карточку и заполняет недостающие значения.
   }).map(card => ({ id: card.id, word: card.word.trim(), translation: card.translation.trim(), known: card.known === true,
     categoryId: categoryIds.has(card.categoryId) ? card.categoryId : defaultCategory.id,
     hint: typeof card.hint === 'string' ? card.hint.trim() : '' }));
@@ -291,13 +327,16 @@ try {
   storageMessage.textContent = 'Не удалось загрузить карточки. Проверьте доступ к хранилищу браузера.';
 }
 for (const [index, name] of baseCategoryNames.entries()) {
+  // Проверяет наличие категории с таким же названием.
   if (categories.some(category => category.name.trim().toLocaleLowerCase('ru') === name.toLocaleLowerCase('ru'))) continue;
   let id = 'base-' + index;
+  // Проверяет, занят ли идентификатор базовой категории.
   while (categories.some(category => category.id === id)) id += '-base';
   categories.push({ id, name, goal: null });
 }
 activeId = cards[0]?.id ?? null;
 
+// Сохраняет карточки и категории и сбрасывает устаревший тест.
 function save() {
   if (quiz && quiz.dictionary !== quizDictionary()) {
     quiz = null;
@@ -311,19 +350,24 @@ function save() {
   }
 }
 
+// Обновляет карточку, список слов, категории и показатели прогресса.
 function render(preserveMotion = false) {
   if (!preserveMotion) cancelCardMotion();
   renderQuiz();
+  // Отбирает карточки со статусом «Не знаю».
   const visibleCards = onlyUnknown ? cards.filter(card => !card.known) : cards;
+  // Проверяет наличие текущей карточки среди видимых.
   if (!visibleCards.some(card => card.id === activeId)) {
     activeId = visibleCards[0]?.id ?? null;
     flipped = false;
     hintOpen = false;
   }
+  // Находит текущую карточку по идентификатору.
   const active = cards.find(card => card.id === activeId);
   if (!active?.hint) hintOpen = false;
   previousCard.disabled = nextCard.disabled = visibleCards.length < 2;
   cardPosition.hidden = visibleCards.length === 0;
+  // Находит позицию текущей карточки среди видимых.
   cardPosition.textContent = visibleCards.length ? `${visibleCards.findIndex(card => card.id === activeId) + 1} из ${visibleCards.length}` : '';
   hintToggle.disabled = !active?.hint;
   hintToggle.setAttribute('aria-expanded', String(hintOpen));
@@ -333,6 +377,7 @@ function render(preserveMotion = false) {
   document.getElementById('practice-add').hidden = cards.length > 0 && !reviewFinished;
   document.getElementById('review-message').hidden = !reviewFinished;
   flashcard.hidden = reviewFinished;
+  // Отбирает выученные карточки для общего счётчика.
   const knownCount = cards.filter(card => card.known).length;
   const percent = cards.length ? Math.round(knownCount / cards.length * 100) : 0;
   document.getElementById('overall-count').textContent = `Знаю ${knownCount} из ${cards.length} · ${percent}%`;
@@ -348,11 +393,14 @@ function render(preserveMotion = false) {
       select.append(option);
     }
   }
+  // Проверяет существование выбранной категории для добавления слова.
   newCategory.value = categories.some(category => category.id === selectedCategory) ? selectedCategory : defaultCategory.id;
+  // Проверяет существование выбранной категории для редактирования.
   editCategory.value = categories.some(category => category.id === selectedEditCategory) ? selectedEditCategory : defaultCategory.id;
   activeCategory.value = active?.categoryId ?? defaultCategory.id;
   activeCategory.disabled = !active;
   const categoryList = document.getElementById('category-list');
+  // Связывает сохранённую форму цели с идентификатором её поля.
   const goalForms = new Map(Array.from(categoryList.querySelectorAll('.goal-form'), goalForm =>
     [goalForm.querySelector('input').id, goalForm]));
   categoryList.replaceChildren();
@@ -362,7 +410,9 @@ function render(preserveMotion = false) {
     const heading = document.createElement('h3');
     heading.className = 'mb-2 mt-0 wrap-anywhere text-body font-bold text-card-gold-light';
     heading.textContent = category.name;
+    // Отбирает карточки текущей категории.
     const categoryCards = cards.filter(card => card.categoryId === category.id);
+    // Отбирает выученные карточки категории.
     const known = categoryCards.filter(card => card.known).length;
     const stats = document.createElement('p');
     stats.className = 'category-stats mb-4 mt-0 wrap-anywhere text-body text-on-surface-variant';
@@ -399,6 +449,7 @@ function render(preserveMotion = false) {
     button.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! mt-0 sm:mt-8 cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
     button.type = 'submit';
     button.textContent = 'Сохранить цель';
+    // Проверяет и сохраняет цель категории.
     goalForm.addEventListener('submit', event => {
       event.preventDefault();
       const value = input.value.trim();
@@ -472,6 +523,7 @@ function render(preserveMotion = false) {
     status.className = 'word-status max-w-full shrink-0 wrap-anywhere rounded-xl bg-card-text/6 px-2 py-0 text-label font-semibold text-on-surface-variant in-[[aria-current=true]]:bg-card-gold/16 in-[[aria-current=true]]:text-card-gold-light';
     status.textContent = card.known ? 'Знаю' : 'Не знаю';
     button.append(label, status);
+    // Открывает выбранное слово в режиме карточек.
     button.addEventListener('click', () => {
       activeId = card.id;
       flipped = false;
@@ -490,6 +542,7 @@ function render(preserveMotion = false) {
     editButton.id = `edit-button-${card.id}`;
     editButton.textContent = 'Изменить';
     editButton.setAttribute('aria-label', `Изменить: ${card.word}`);
+    // Открывает редактирование выбранной карточки.
     editButton.addEventListener('click', () => openEditor(card));
     actions.append(editButton);
     const deleteButton = document.createElement('button');
@@ -497,8 +550,10 @@ function render(preserveMotion = false) {
     deleteButton.type = 'button';
     deleteButton.textContent = 'Удалить';
     deleteButton.setAttribute('aria-label', `Удалить: ${card.word}`);
+    // Удаляет карточку после подтверждения и обновляет страницу.
     deleteButton.addEventListener('click', () => {
       if (!confirm(`Удалить карточку «${card.word}»?`)) return;
+      // Оставляет все карточки, кроме удаляемой.
       cards = cards.filter(item => item.id !== card.id);
       if (editingId === card.id) closeEditor();
       save();
@@ -513,6 +568,7 @@ function render(preserveMotion = false) {
   }
 }
 
+// Проверяет поля и сохраняет новую карточку.
 form.addEventListener('submit', event => {
   event.preventDefault();
   let firstInvalid = null;
@@ -540,6 +596,7 @@ form.addEventListener('submit', event => {
   setPracticeMode('cards');
   flashcard.focus();
 });
+// Заполняет и открывает форму редактирования карточки.
 function openEditor(card) {
   editingId = card.id;
   editWord.value = card.word;
@@ -561,6 +618,7 @@ function openEditor(card) {
   editWord.focus();
 }
 
+// Закрывает форму редактирования и возвращает фокус.
 function closeEditor() {
   const button = document.getElementById(`edit-button-${editingId}`);
   editingId = null;
@@ -570,8 +628,10 @@ function closeEditor() {
   else addToggle.focus();
 }
 
+// Проверяет поля и сохраняет изменения карточки.
 editForm.addEventListener('submit', event => {
   event.preventDefault();
+  // Находит редактируемую карточку по идентификатору.
   const card = cards.find(card => card.id === editingId);
   if (!card) { closeEditor(); return; }
   let firstInvalid = null;
@@ -585,6 +645,7 @@ editForm.addEventListener('submit', event => {
     if (invalid && !firstInvalid) firstInvalid = input;
   }
   if (firstInvalid) { firstInvalid.focus(); return; }
+  // Проверяет существование категории перед сохранением карточки.
   if (!categories.some(category => category.id === editCategory.value)) return;
   card.word = editWord.value.trim();
   card.translation = editTranslation.value.trim();
@@ -598,9 +659,11 @@ editForm.addEventListener('submit', event => {
 });
 document.getElementById('edit-cancel').addEventListener('click', closeEditor);
 
+// Проверяет название и цель и создаёт категорию.
 categoryForm.addEventListener('submit', event => {
   event.preventDefault();
   const name = categoryName.value.trim();
+  // Проверяет совпадение названия с существующей категорией без учёта регистра.
   const duplicate = categories.some(category => category.name.toLocaleLowerCase('ru') === name.toLocaleLowerCase('ru'));
   const error = !name ? 'Введите название категории.' : duplicate ? 'Такая категория уже есть.' : '';
   const goalInput = document.getElementById('category-goal');
@@ -620,33 +683,42 @@ categoryForm.addEventListener('submit', event => {
   render();
   categoryName.focus();
 });
+// Сохраняет выбранную категорию текущей карточки.
 activeCategory.addEventListener('change', () => {
+  // Находит текущую карточку для смены категории.
   const active = cards.find(card => card.id === activeId);
+  // Проверяет существование выбранной категории.
   if (!active || !categories.some(category => category.id === activeCategory.value)) return;
   active.categoryId = activeCategory.value;
   save();
   render();
 });
+// Переключает показ всех или только невыученных карточек.
 reviewMode.addEventListener('change', () => {
   onlyUnknown = reviewMode.value === 'unknown';
   flipped = false;
   hintOpen = false;
   render();
 });
+// Переворачивает карточку и запускает анимацию.
 flashcard.addEventListener('click', () => {
   if (cardMotion) return;
   flipped = !flipped;
   render();
   triggerFlipAnimation();
 });
+// Показывает или скрывает подсказку текущей карточки.
 hintToggle.addEventListener('click', () => {
+  // Находит текущую карточку для показа подсказки.
   const active = cards.find(card => card.id === activeId);
   if (!active?.hint) return;
   hintOpen = !hintOpen;
   render();
 });
+// Сохраняет отметку о знании текущей карточки.
 function mark(known) {
   if (cardMotion) return;
+  // Находит текущую карточку для изменения отметки.
   const active = cards.find(card => card.id === activeId);
   if (!active) return;
   active.known = known;
@@ -655,12 +727,16 @@ function mark(known) {
   render();
   if (restoreReviewFocus && knownButton.disabled) reviewMode.focus();
 }
+// Переключает карточку в указанном направлении с анимацией.
 async function moveCard(direction) {
   if (cardMotion || flashcard.classList.contains('is-flipping')) return;
+  // Отбирает невыученные карточки для переключения.
   const visibleCards = onlyUnknown ? cards.filter(card => !card.known) : cards;
   if (visibleCards.length < 2) return;
+  // Находит позицию текущей карточки для переключения.
   const index = visibleCards.findIndex(card => card.id === activeId);
   const targetId = visibleCards[(index + direction + visibleCards.length) % visibleCards.length].id;
+  // Выбирает целевую карточку и показывает её лицевую сторону.
   const selectTarget = () => {
     activeId = targetId;
     flipped = false;
@@ -676,6 +752,7 @@ async function moveCard(direction) {
   cardMotion = motion;
   lockCardControls();
   const center = { transform: 'perspective(900px) translateX(0) translateZ(0) rotateY(0deg)', opacity: 1 };
+  // Создаёт параметры положения карточки у края анимации.
   const edge = sign => ({
     transform: `perspective(900px) translateX(${sign * 60}%) translateZ(-120px) rotateY(${-sign * 35}deg)`,
     opacity: 0
@@ -704,8 +781,12 @@ async function moveCard(direction) {
     }
   }
 }
+// Переключает на предыдущую карточку.
 previousCard.addEventListener('click', () => moveCard(-1));
+// Переключает на следующую карточку.
 nextCard.addEventListener('click', () => moveCard(1));
+// Отмечает текущую карточку как выученную.
 knownButton.addEventListener('click', () => mark(true));
+// Отмечает текущую карточку как невыученную.
 unknownButton.addEventListener('click', () => mark(false));
 render();
