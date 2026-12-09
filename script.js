@@ -52,6 +52,7 @@ function lockCardControls() {
 }
 
 reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) flashcard.classList.remove('is-flipping');
   if (cardMotion) render();
 });
 
@@ -216,13 +217,16 @@ document.getElementById('practice-add').addEventListener('click', () => {
 
 function triggerFlipAnimation() {
   flashcard.classList.remove('is-flipping');
+  if (reducedMotion.matches) return;
   void flashcard.offsetWidth;
   flashcard.classList.add('is-flipping');
 }
 
-flashcard.addEventListener('animationend', () => {
-  flashcard.classList.remove('is-flipping');
-});
+for (const eventName of ['animationend', 'animationcancel']) {
+  flashcard.addEventListener(eventName, () => {
+    flashcard.classList.remove('is-flipping');
+  });
+}
 
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
