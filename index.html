@@ -93,9 +93,9 @@
   <script src="script.js" defer></script>
 </head>
 <body class="m-0 min-h-dvh bg-surface bg-[radial-gradient(circle_at_12%_0%,color-mix(in_srgb,var(--color-primary)_14%,transparent),transparent_42%),radial-gradient(circle_at_88%_12%,color-mix(in_srgb,var(--color-background-glow)_12%,transparent),transparent_45%)] font-sans text-body text-on-surface">
-  <main class="mx-auto my-6 w-[calc(100%_-_32px)] max-w-[1080px] max-[420px]:mt-4">
-    <header class="app-header mb-4 border-0 p-0"><h1 class="m-0 text-title font-bold text-on-surface max-[420px]:text-title-small">Английский в карточках</h1></header>
-    <nav class="app-nav mb-4 grid grid-cols-3 gap-2" aria-label="Разделы">
+  <main class="mx-auto my-4 w-[calc(100%_-_32px)] min-w-0 max-w-[1080px] sm:my-6 md:w-[calc(100%_-_48px)] lg:w-[calc(100%_-_64px)]">
+    <header class="app-header mb-4 min-w-0 border-0 p-0"><h1 class="m-0 wrap-anywhere text-title-small font-bold text-on-surface sm:text-title">Английский в карточках</h1></header>
+    <nav class="app-nav mb-4 grid min-w-0 grid-cols-3 gap-2 [&>button]:wrap-anywhere sm:gap-4" aria-label="Разделы">
       <button class="min-h-12! min-w-11! rounded-md! border! border-outline! bg-navigation! px-2! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:translate-y-0! hover:enabled:bg-navigation-hover! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! aria-[current=page]:border-primary! aria-[current=page]:bg-primary! aria-[current=page]:text-on-primary! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!" type="button" data-view="learn" aria-controls="view-learn" aria-current="page">Учить</button>
       <button class="min-h-12! min-w-11! rounded-md! border! border-outline! bg-navigation! px-2! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:translate-y-0! hover:enabled:bg-navigation-hover! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! aria-[current=page]:border-primary! aria-[current=page]:bg-primary! aria-[current=page]:text-on-primary! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!" type="button" data-view="words" aria-controls="view-words">Слова</button>
       <button class="min-h-12! min-w-11! rounded-md! border! border-outline! bg-navigation! px-2! py-2! text-body! font-semibold! text-on-surface! shadow-level-0! transition-colors! hover:enabled:translate-y-0! hover:enabled:bg-navigation-hover! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-primary! aria-[current=page]:border-primary! aria-[current=page]:bg-primary! aria-[current=page]:text-on-primary! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!" type="button" data-view="categories" aria-controls="view-categories">Категории</button>
@@ -192,8 +192,8 @@
       <ul id="category-list" aria-label="Мои категории" class="m-0 list-none p-0 [&>li+li]:border-t [&>li+li]:border-card-outline mt-4!"></ul>
     </section>
     </div>
-    <section class="panel about-project mx-auto mt-8 max-w-[680px] rounded-lg border border-card-outline bg-[image:var(--background-image-progress-panel)] p-4 text-card-text shadow-form-panel" aria-labelledby="about-heading">
-      <h2 id="about-heading" class="m-0 mb-6 text-title-small font-bold tracking-normal">О проекте</h2>
+    <section class="panel about-project mx-auto mt-8 min-w-0 max-w-[680px] rounded-lg border border-card-outline bg-[image:var(--background-image-progress-panel)] p-4 text-card-text shadow-form-panel sm:p-6" aria-labelledby="about-heading">
+      <h2 id="about-heading" class="m-0 mb-6 wrap-anywhere text-title-small font-bold tracking-normal">О проекте</h2>
       <p class="my-4 wrap-anywhere text-body">Для тех, кто изучает английский язык и хочет удобно запоминать новые слова и фразы понемногу каждый день без перегруза.</p>
       <ul class="m-0 list-none pl-6 text-body [&>li]:wrap-anywhere [&>li+li]:mt-2 [&>li+li]:border-t [&>li+li]:border-card-outline">
         <li>Интерактивные карточки с переворотом.</li>
@@ -206,7 +206,7 @@
         <figcaption class="mt-2 wrap-anywhere text-center text-label text-on-surface-variant">Карточки для ежедневного изучения английского.</figcaption>
       </figure>
     </section>
-    <footer class="mt-8 wrap-anywhere text-center text-label text-on-surface-variant">Карточки сохраняются в этом браузере.</footer>
+    <footer class="mt-8 min-w-0 wrap-anywhere text-center text-label text-on-surface-variant">Карточки сохраняются в этом браузере.</footer>
   </main>
 </body>
 </html>
