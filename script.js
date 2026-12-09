@@ -424,7 +424,11 @@ function render(preserveMotion = false) {
   knownButton.setAttribute('aria-pressed', String(Boolean(active?.known)));
   unknownButton.setAttribute('aria-pressed', String(Boolean(active && !active.known)));
   document.getElementById('learned-count').textContent = `Выучено: ${knownCount}`;
-  document.getElementById('empty-list').hidden = cards.length > 0;
+  const emptyList = document.getElementById('empty-list');
+  emptyList.hidden = visibleCards.length > 0;
+  emptyList.textContent = reviewFinished
+    ? 'Слов со статусом «Не знаю» не осталось. Чтобы увидеть все слова, откройте «Учить» и выберите «Все слова».'
+    : 'Новые слова появятся здесь.';
   list.replaceChildren();
   for (const card of visibleCards) {
     const item = document.createElement('li');
