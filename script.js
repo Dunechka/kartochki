@@ -40,6 +40,7 @@ function showNextTip() {
 showGreeting();
 document.getElementById('next-tip').addEventListener("click", showNextTip);
 
+const secondaryButtonClasses = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
 const storageKey = 'english-flashcards-v1';
 const form = document.getElementById('add-form');
 const wordInput = document.getElementById('word');
@@ -458,7 +459,7 @@ function render(preserveMotion = false) {
     error.setAttribute('aria-live', 'polite');
     input.setAttribute('aria-describedby', `${hint.id} ${error.id}`);
     const button = document.createElement('button');
-    button.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! mt-0 sm:mt-8 cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
+    button.className = `${secondaryButtonClasses} mt-0 sm:mt-8`;
     button.type = 'submit';
     button.textContent = 'Сохранить цель';
     // Проверяет и сохраняет цель категории.
@@ -549,7 +550,7 @@ function render(preserveMotion = false) {
     const actions = document.createElement('div');
     actions.className = 'word-actions grid min-w-0 grid-cols-1 gap-2 px-4 pb-4 pt-2 sm:flex sm:flex-wrap';
     const editButton = document.createElement('button');
-    editButton.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
+    editButton.className = secondaryButtonClasses;
     editButton.type = 'button';
     editButton.id = `edit-button-${card.id}`;
     editButton.textContent = 'Изменить';
@@ -558,7 +559,7 @@ function render(preserveMotion = false) {
     editButton.addEventListener('click', () => openEditor(card));
     actions.append(editButton);
     const deleteButton = document.createElement('button');
-    deleteButton.className = 'min-h-12! min-w-11! max-w-full rounded-md! border! border-card-outline! bg-navigation! px-4! py-2! wrap-anywhere text-body! font-semibold! text-card-text! transition-colors! hover:enabled:bg-navigation-hover! hover:enabled:border-card-gold/38! hover:enabled:transform-none! active:enabled:transform-none! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-card-gold! disabled:opacity-45! cursor-pointer touch-manipulation duration-200 disabled:cursor-default!';
+    deleteButton.className = secondaryButtonClasses;
     deleteButton.type = 'button';
     deleteButton.textContent = 'Удалить';
     deleteButton.setAttribute('aria-label', `Удалить: ${card.word}`);
