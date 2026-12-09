@@ -1,5 +1,14 @@
 'use strict';
 
+const tips = [
+  'Повторяйте карточки каждый день хотя бы пять минут.',
+  'Произносите английские слова вслух.',
+  'Составьте короткую фразу с новым словом.',
+  'Чаще возвращайтесь к словам, которые трудно запомнить.',
+  'Вспомните перевод сами, прежде чем перевернуть карточку.'
+];
+let tipIndex = 0;
+
 // Показывает приветствие по текущему часу и случайный совет.
 function showGreeting() {
   const hour = new Date().getHours();
@@ -13,20 +22,23 @@ function showGreeting() {
     greeting = 'Добрый вечер';
   }
 
-  const tips = [
-    'Повторяйте карточки каждый день хотя бы пять минут.',
-    'Произносите английские слова вслух.',
-    'Составьте короткую фразу с новым словом.',
-    'Чаще возвращайтесь к словам, которые трудно запомнить.',
-    'Вспомните перевод сами, прежде чем перевернуть карточку.'
-  ];
-  const tipIndex = Math.floor(Math.random() * tips.length);
+  tipIndex = Math.floor(Math.random() * tips.length);
 
   document.getElementById('greeting').textContent = greeting;
   document.getElementById('daily-tip').textContent = 'Совет дня: ' + tips[tipIndex];
 }
 
+// Показывает следующий совет и возвращается к первому после последнего.
+function showNextTip() {
+  tipIndex = tipIndex + 1;
+  if (tipIndex >= tips.length) {
+    tipIndex = 0;
+  }
+  document.getElementById('daily-tip').textContent = 'Совет дня: ' + tips[tipIndex];
+}
+
 showGreeting();
+document.getElementById('next-tip').addEventListener("click", showNextTip);
 
 const storageKey = 'english-flashcards-v1';
 const form = document.getElementById('add-form');
