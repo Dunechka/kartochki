@@ -1,5 +1,33 @@
 'use strict';
 
+// Показывает приветствие по текущему часу и случайный совет.
+function showGreeting() {
+  const hour = new Date().getHours();
+  let greeting;
+
+  if (hour < 12) {
+    greeting = 'Доброе утро';
+  } else if (hour < 18) {
+    greeting = 'Добрый день';
+  } else {
+    greeting = 'Добрый вечер';
+  }
+
+  const tips = [
+    'Повторяйте карточки каждый день хотя бы пять минут.',
+    'Произносите английские слова вслух.',
+    'Составьте короткую фразу с новым словом.',
+    'Чаще возвращайтесь к словам, которые трудно запомнить.',
+    'Вспомните перевод сами, прежде чем перевернуть карточку.'
+  ];
+  const tipIndex = Math.floor(Math.random() * tips.length);
+
+  document.getElementById('greeting').textContent = greeting;
+  document.getElementById('daily-tip').textContent = 'Совет дня: ' + tips[tipIndex];
+}
+
+showGreeting();
+
 const storageKey = 'english-flashcards-v1';
 const form = document.getElementById('add-form');
 const wordInput = document.getElementById('word');
