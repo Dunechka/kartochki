@@ -603,6 +603,22 @@ form.addEventListener('submit', event => {
       if (!categoryExists) {
         message = 'Выберите существующую категорию или «Без категории».';
       }
+    } else {
+      const requiredText = input === wordInput || input === translationInput;
+      const hasLetter = /\p{L}/u.test(value);
+      const numberTranslation = input === translationInput &&
+        /\p{L}/u.test(wordInput.value.trim()) && /^[+-]?\d+(?:[.,]\d+)?$/.test(value);
+      if (requiredText && /^(undefined|null|nan)$/i.test(value)) {
+        message = 'Введите текст вместо undefined, null или NaN.';
+      } else if (value.length > 100) {
+        message = 'Введите не более 100 символов.';
+      } else if (/\d{9,}/.test(value) && !numberTranslation) {
+        message = 'Не вводите 9 и более цифр подряд.';
+      } else if (input === wordInput && !hasLetter) {
+        message = 'Введите слово или фразу с буквами.';
+      } else if (input === translationInput && !hasLetter && !numberTranslation) {
+        message = 'Введите перевод с буквами или перевод числа.';
+      }
     }
     input.setAttribute('aria-invalid', String(message !== ''));
     document.getElementById(errorId).textContent = message;
