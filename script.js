@@ -588,34 +588,36 @@ const addFields = [
   [newCategory, 'new-category-error']
 ];
 
-// Проверяет одно поле добавления и показывает его ошибку.
-function validateAddField(input, errorId) {
+// Проверяет поле карточки по правилам его формы и показывает ошибку.
+function validateCardField(input, errorId, wordField, translationField, categoryField) {
   const value = input.value.trim();
   let message = '';
-  if (input === wordInput && value === '') {
+  if (input === wordField && value === '') {
     message = 'Введите слово или фразу.';
-  } else if (input === translationInput && value === '') {
+  } else if (input === translationField && value === '') {
     message = 'Введите перевод.';
-  } else if (input === newCategory) {
+  } else if (input !== categoryField && /[-−]\s*\d/.test(value)) {
+    message = 'Отрицательные числа недопустимы.';
+  } else if (input === categoryField) {
     // Проверяет, что выбранная категория существует.
     const categoryExists = categories.some(category => category.id === value);
     if (!categoryExists) {
       message = 'Выберите существующую категорию или «Без категории».';
     }
   } else {
-    const requiredText = input === wordInput || input === translationInput;
+    const requiredText = input === wordField || input === translationField;
     const hasLetter = /\p{L}/u.test(value);
-    const numberTranslation = input === translationInput &&
-      /\p{L}/u.test(wordInput.value.trim()) && /^[+-]?\d+(?:[.,]\d+)?$/.test(value);
+    const numberTranslation = input === translationField &&
+      /\p{L}/u.test(wordField.value.trim()) && /^\+?\d+(?:[.,]\d+)?$/.test(value);
     if (requiredText && /^(undefined|null|nan)$/i.test(value)) {
       message = 'Введите текст вместо undefined, null или NaN.';
     } else if (value.length > 100) {
       message = 'Введите не более 100 символов.';
     } else if (/\d{9,}/.test(value) && !numberTranslation) {
       message = 'Не вводите 9 и более цифр подряд.';
-    } else if (input === wordInput && !hasLetter) {
+    } else if (input === wordField && !hasLetter) {
       message = 'Введите слово или фразу с буквами.';
-    } else if (input === translationInput && !hasLetter && !numberTranslation) {
+    } else if (input === translationField && !hasLetter && !numberTranslation) {
       message = 'Введите перевод с буквами или перевод числа.';
     }
   }
@@ -627,9 +629,9 @@ function validateAddField(input, errorId) {
 for (const [input, errorId] of addFields) {
   // Перепроверяет изменённое поле и зависимый от слова перевод.
   input.addEventListener(input === newCategory ? 'change' : 'input', () => {
-    validateAddField(input, errorId);
+    validateCardField(input, errorId, wordInput, translationInput, newCategory);
     if (input === wordInput) {
-      validateAddField(translationInput, 'translation-error');
+      validateCardField(translationInput, 'translation-error', wordInput, translationInput, newCategory);
     }
   });
 }
@@ -639,7 +641,7 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   let firstInvalid = null;
   for (const [input, errorId] of addFields) {
-    const valid = validateAddField(input, errorId);
+    const valid = validateCardField(input, errorId, wordInput, translationInput, newCategory);
     if (!valid && firstInvalid === null) {
       firstInvalid = input;
     }
@@ -662,6 +664,23 @@ form.addEventListener('submit', event => {
   setPracticeMode('cards');
   flashcard.focus();
 });
+const editFields = [
+  [editWord, 'edit-word-error'],
+  [editTranslation, 'edit-translation-error'],
+  [editHint, 'edit-hint-error'],
+  [editCategory, 'edit-category-error']
+];
+
+for (const [input, errorId] of editFields) {
+  // Перепроверяет поле редактора и зависимый от слова перевод.
+  input.addEventListener(input === editCategory ? 'change' : 'input', () => {
+    validateCardField(input, errorId, editWord, editTranslation, editCategory);
+    if (input === editWord) {
+      validateCardField(editTranslation, 'edit-translation-error', editWord, editTranslation, editCategory);
+    }
+  });
+}
+
 // Заполняет и открывает форму редактирования карточки.
 function openEditor(card) {
   editingId = card.id;
@@ -676,7 +695,7 @@ function openEditor(card) {
     editCategory.append(option);
   }
   editCategory.value = card.categoryId;
-  for (const [input, errorId] of [[editWord, 'edit-word-error'], [editTranslation, 'edit-translation-error']]) {
+  for (const [input, errorId] of editFields) {
     input.setAttribute('aria-invalid', 'false');
     document.getElementById(errorId).textContent = '';
   }
@@ -701,18 +720,16 @@ editForm.addEventListener('submit', event => {
   const card = cards.find(card => card.id === editingId);
   if (!card) { closeEditor(); return; }
   let firstInvalid = null;
-  for (const [input, errorId, message] of [
-    [editWord, 'edit-word-error', 'Введите слово или фразу.'],
-    [editTranslation, 'edit-translation-error', 'Введите перевод.']
-  ]) {
-    const invalid = !input.value.trim();
-    input.setAttribute('aria-invalid', String(invalid));
-    document.getElementById(errorId).textContent = invalid ? message : '';
-    if (invalid && !firstInvalid) firstInvalid = input;
+  for (const [input, errorId] of editFields) {
+    const valid = validateCardField(input, errorId, editWord, editTranslation, editCategory);
+    if (!valid && firstInvalid === null) {
+      firstInvalid = input;
+    }
   }
-  if (firstInvalid) { firstInvalid.focus(); return; }
-  // Проверяет существование категории перед сохранением карточки.
-  if (!categories.some(category => category.id === editCategory.value)) return;
+  if (firstInvalid !== null) {
+    firstInvalid.focus();
+    return;
+  }
   card.word = editWord.value.trim();
   card.translation = editTranslation.value.trim();
   card.hint = editHint.value.trim();
@@ -731,7 +748,8 @@ categoryForm.addEventListener('submit', event => {
   const name = categoryName.value.trim();
   // Проверяет совпадение названия с существующей категорией без учёта регистра.
   const duplicate = categories.some(category => category.name.toLocaleLowerCase('ru') === name.toLocaleLowerCase('ru'));
-  const error = !name ? 'Введите название категории.' : duplicate ? 'Такая категория уже есть.' : '';
+  const error = !name ? 'Введите название категории.' : /[-−]\s*\d/.test(name)
+    ? 'Отрицательные числа недопустимы.' : duplicate ? 'Такая категория уже есть.' : '';
   const goalInput = document.getElementById('category-goal');
   const goalValue = goalInput.value.trim();
   const goal = goalValue === '' ? null : Number(goalValue);
