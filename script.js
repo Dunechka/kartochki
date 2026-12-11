@@ -58,6 +58,7 @@ const list = document.getElementById('word-list');
 const storageMessage = document.getElementById('storage-message');
 const categoryForm = document.getElementById('category-form');
 const categoryName = document.getElementById('category-name');
+const categoryGoal = document.getElementById('category-goal');
 const newCategory = document.getElementById('new-category');
 const activeCategory = document.getElementById('active-category');
 const reviewMode = document.getElementById('review-mode');
@@ -446,6 +447,7 @@ function render(preserveMotion = false) {
     input.id = label.htmlFor;
     input.type = 'number';
     input.min = '1';
+    input.max = '2000';
     input.step = '1';
     input.inputMode = 'numeric';
     input.value = category.goal ? String(category.goal) : '';
@@ -462,20 +464,19 @@ function render(preserveMotion = false) {
     button.className = `${secondaryButtonClasses} mt-0 sm:mt-8`;
     button.type = 'submit';
     button.textContent = 'Сохранить цель';
+    // Перепроверяет цель категории после изменения поля.
+    input.addEventListener('input', () => {
+      validateGoalField(input, error);
+    });
     // Проверяет и сохраняет цель категории.
     goalForm.addEventListener('submit', event => {
       event.preventDefault();
-      const value = input.value.trim();
-      const goal = value === '' ? null : Number(value);
-      if (input.validity.badInput || (value !== '' && (!/^\d+$/.test(value) || !Number.isSafeInteger(goal) || goal <= 0))) {
-        error.textContent = 'Введите целое число больше нуля или очистите поле.';
-        input.setAttribute('aria-invalid', 'true');
+      if (!validateGoalField(input, error)) {
         input.focus();
         return;
       }
-      category.goal = goal;
-      error.textContent = '';
-      input.setAttribute('aria-invalid', 'false');
+      const value = input.value.trim();
+      category.goal = value === '' ? null : Number(value);
       save();
       render();
       document.getElementById(`goal-${category.id}`).focus();
@@ -742,25 +743,66 @@ editForm.addEventListener('submit', event => {
 });
 document.getElementById('edit-cancel').addEventListener('click', closeEditor);
 
+// Проверяет цель и показывает ошибку под её полем.
+function validateGoalField(input, error) {
+  const value = input.value.trim();
+  const goal = Number(value);
+  let message = '';
+  if (value.length > 100) {
+    message = 'Введите не более 100 символов.';
+  } else if (input.validity.badInput || (value !== '' &&
+      (!/^\d+$/.test(value) || /\d{9,}/.test(value) || Number.isNaN(goal) ||
+       !Number.isSafeInteger(goal) || goal < 1 || goal > 2000))) {
+    message = 'Введите целое число от 1 до 2000 или очистите поле.';
+  }
+  error.textContent = message;
+  input.setAttribute('aria-invalid', String(message !== ''));
+  return message === '';
+}
+
+// Проверяет название новой категории и показывает ошибку под полем.
+function validateCategoryName() {
+  const name = categoryName.value.trim();
+  // Проверяет совпадение названия с существующей категорией без учёта регистра.
+  const duplicate = categories.some(category => category.name.trim().toLocaleLowerCase('ru') === name.toLocaleLowerCase('ru'));
+  let message = '';
+  if (name === '') {
+    message = 'Введите название категории.';
+  } else if (/[-−]\s*\d/.test(name)) {
+    message = 'Отрицательные числа недопустимы.';
+  } else if (name.length > 100) {
+    message = 'Введите не более 100 символов.';
+  } else if (/\d{9,}/.test(name)) {
+    message = 'Не вводите 9 и более цифр подряд.';
+  } else if (duplicate) {
+    message = 'Такая категория уже есть.';
+  }
+  categoryName.setAttribute('aria-invalid', String(message !== ''));
+  document.getElementById('category-error').textContent = message;
+  return message === '';
+}
+
+categoryName.addEventListener('input', validateCategoryName);
+// Перепроверяет цель новой категории после изменения поля.
+categoryGoal.addEventListener('input', () => {
+  validateGoalField(categoryGoal, document.getElementById('category-goal-error'));
+});
+
 // Проверяет название и цель и создаёт категорию.
 categoryForm.addEventListener('submit', event => {
   event.preventDefault();
+  const validName = validateCategoryName();
+  const validGoal = validateGoalField(categoryGoal, document.getElementById('category-goal-error'));
+  if (!validName) {
+    categoryName.focus();
+    return;
+  } else if (!validGoal) {
+    categoryGoal.focus();
+    return;
+  }
   const name = categoryName.value.trim();
-  // Проверяет совпадение названия с существующей категорией без учёта регистра.
-  const duplicate = categories.some(category => category.name.toLocaleLowerCase('ru') === name.toLocaleLowerCase('ru'));
-  const error = !name ? 'Введите название категории.' : /[-−]\s*\d/.test(name)
-    ? 'Отрицательные числа недопустимы.' : duplicate ? 'Такая категория уже есть.' : '';
-  const goalInput = document.getElementById('category-goal');
-  const goalValue = goalInput.value.trim();
+  const goalValue = categoryGoal.value.trim();
   const goal = goalValue === '' ? null : Number(goalValue);
-  const goalError = goalInput.validity.badInput || (goalValue !== '' && (!/^\d+$/.test(goalValue) || !Number.isSafeInteger(goal) || goal <= 0))
-    ? 'Введите целое число больше нуля или очистите поле.' : '';
-  goalInput.setAttribute('aria-invalid', String(Boolean(goalError)));
-  document.getElementById('category-goal-error').textContent = goalError;
-  categoryName.setAttribute('aria-invalid', String(Boolean(error)));
-  document.getElementById('category-error').textContent = error;
-  if (error) { categoryName.focus(); return; }
-  if (goalError) { goalInput.focus(); return; }
   categories.push({ id: crypto.randomUUID(), name, goal });
   save();
   categoryForm.reset();
