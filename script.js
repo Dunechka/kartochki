@@ -585,16 +585,35 @@ function render(preserveMotion = false) {
 form.addEventListener('submit', event => {
   event.preventDefault();
   let firstInvalid = null;
-  for (const [input, errorId, message] of [
-    [wordInput, 'word-error', 'Введите слово или фразу.'],
-    [translationInput, 'translation-error', 'Введите перевод.']
+  for (const [input, errorId] of [
+    [wordInput, 'word-error'],
+    [translationInput, 'translation-error'],
+    [hintInput, 'hint-error'],
+    [newCategory, 'new-category-error']
   ]) {
-    const invalid = !input.value.trim();
-    input.setAttribute('aria-invalid', String(invalid));
-    document.getElementById(errorId).textContent = invalid ? message : '';
-    if (invalid && !firstInvalid) firstInvalid = input;
+    const value = input.value.trim();
+    let message = '';
+    if (input === wordInput && value === '') {
+      message = 'Введите слово или фразу.';
+    } else if (input === translationInput && value === '') {
+      message = 'Введите перевод.';
+    } else if (input === newCategory) {
+      // Проверяет, что выбранная категория существует.
+      const categoryExists = categories.some(category => category.id === value);
+      if (!categoryExists) {
+        message = 'Выберите существующую категорию или «Без категории».';
+      }
+    }
+    input.setAttribute('aria-invalid', String(message !== ''));
+    document.getElementById(errorId).textContent = message;
+    if (message !== '' && firstInvalid === null) {
+      firstInvalid = input;
+    }
   }
-  if (firstInvalid) { firstInvalid.focus(); return; }
+  if (firstInvalid !== null) {
+    firstInvalid.focus();
+    return;
+  }
   const card = { id: crypto.randomUUID(), word: wordInput.value.trim(), translation: translationInput.value.trim(), known: false, categoryId: newCategory.value, hint: hintInput.value.trim() };
   cards.unshift(card);
   activeId = card.id;
