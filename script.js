@@ -581,48 +581,66 @@ function render(preserveMotion = false) {
   }
 }
 
+const addFields = [
+  [wordInput, 'word-error'],
+  [translationInput, 'translation-error'],
+  [hintInput, 'hint-error'],
+  [newCategory, 'new-category-error']
+];
+
+// Проверяет одно поле добавления и показывает его ошибку.
+function validateAddField(input, errorId) {
+  const value = input.value.trim();
+  let message = '';
+  if (input === wordInput && value === '') {
+    message = 'Введите слово или фразу.';
+  } else if (input === translationInput && value === '') {
+    message = 'Введите перевод.';
+  } else if (input === newCategory) {
+    // Проверяет, что выбранная категория существует.
+    const categoryExists = categories.some(category => category.id === value);
+    if (!categoryExists) {
+      message = 'Выберите существующую категорию или «Без категории».';
+    }
+  } else {
+    const requiredText = input === wordInput || input === translationInput;
+    const hasLetter = /\p{L}/u.test(value);
+    const numberTranslation = input === translationInput &&
+      /\p{L}/u.test(wordInput.value.trim()) && /^[+-]?\d+(?:[.,]\d+)?$/.test(value);
+    if (requiredText && /^(undefined|null|nan)$/i.test(value)) {
+      message = 'Введите текст вместо undefined, null или NaN.';
+    } else if (value.length > 100) {
+      message = 'Введите не более 100 символов.';
+    } else if (/\d{9,}/.test(value) && !numberTranslation) {
+      message = 'Не вводите 9 и более цифр подряд.';
+    } else if (input === wordInput && !hasLetter) {
+      message = 'Введите слово или фразу с буквами.';
+    } else if (input === translationInput && !hasLetter && !numberTranslation) {
+      message = 'Введите перевод с буквами или перевод числа.';
+    }
+  }
+  input.setAttribute('aria-invalid', String(message !== ''));
+  document.getElementById(errorId).textContent = message;
+  return message === '';
+}
+
+for (const [input, errorId] of addFields) {
+  // Перепроверяет изменённое поле и зависимый от слова перевод.
+  input.addEventListener(input === newCategory ? 'change' : 'input', () => {
+    validateAddField(input, errorId);
+    if (input === wordInput) {
+      validateAddField(translationInput, 'translation-error');
+    }
+  });
+}
+
 // Проверяет поля и сохраняет новую карточку.
 form.addEventListener('submit', event => {
   event.preventDefault();
   let firstInvalid = null;
-  for (const [input, errorId] of [
-    [wordInput, 'word-error'],
-    [translationInput, 'translation-error'],
-    [hintInput, 'hint-error'],
-    [newCategory, 'new-category-error']
-  ]) {
-    const value = input.value.trim();
-    let message = '';
-    if (input === wordInput && value === '') {
-      message = 'Введите слово или фразу.';
-    } else if (input === translationInput && value === '') {
-      message = 'Введите перевод.';
-    } else if (input === newCategory) {
-      // Проверяет, что выбранная категория существует.
-      const categoryExists = categories.some(category => category.id === value);
-      if (!categoryExists) {
-        message = 'Выберите существующую категорию или «Без категории».';
-      }
-    } else {
-      const requiredText = input === wordInput || input === translationInput;
-      const hasLetter = /\p{L}/u.test(value);
-      const numberTranslation = input === translationInput &&
-        /\p{L}/u.test(wordInput.value.trim()) && /^[+-]?\d+(?:[.,]\d+)?$/.test(value);
-      if (requiredText && /^(undefined|null|nan)$/i.test(value)) {
-        message = 'Введите текст вместо undefined, null или NaN.';
-      } else if (value.length > 100) {
-        message = 'Введите не более 100 символов.';
-      } else if (/\d{9,}/.test(value) && !numberTranslation) {
-        message = 'Не вводите 9 и более цифр подряд.';
-      } else if (input === wordInput && !hasLetter) {
-        message = 'Введите слово или фразу с буквами.';
-      } else if (input === translationInput && !hasLetter && !numberTranslation) {
-        message = 'Введите перевод с буквами или перевод числа.';
-      }
-    }
-    input.setAttribute('aria-invalid', String(message !== ''));
-    document.getElementById(errorId).textContent = message;
-    if (message !== '' && firstInvalid === null) {
+  for (const [input, errorId] of addFields) {
+    const valid = validateAddField(input, errorId);
+    if (!valid && firstInvalid === null) {
       firstInvalid = input;
     }
   }
