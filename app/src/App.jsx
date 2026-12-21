@@ -1,56 +1,31 @@
-﻿import WordCard from './components/WordCard'
-import './App.css'
-import WordForm from './components/WordForm'
 import { useState } from 'react'
-
-// Показывает примеры карточек для изучения английского.
-function App() {
-  const [showWords, setShowWords] = useState(true)
-  const [words, setWords] = useState([
-    { word: 'leverage', translation: 'рычаг влияния', category: 'Работа', hint: 'Use your experience as leverage.' },
-    { word: 'apple', translation: 'яблоко', category: 'Еда', hint: 'An apple a day.' },
-    { word: 'book', translation: 'книга', category: 'Предметы', hint: '' },
-  ])
-
-  // Добавляет слово в новый массив, сохраняя прежние карточки.
-  function addWord(newWord) {
-    setWords((currentWords) => [...currentWords, { ...newWord, id: crypto.randomUUID() }])
-  }
-
-  return (
-    <main className="min-h-screen bg-surface bg-page-glow px-4 py-8 font-sans text-on-surface sm:px-8 sm:py-16">
-      <header className="mx-auto mb-8 max-w-[1080px]">
-        <p className="mb-4 text-sm font-medium tracking-wide text-primary">Слова на каждый день</p>
-        <h1 className="max-w-3xl text-3xl font-semibold leading-tight [overflow-wrap:anywhere] sm:text-4xl">
-          Английский в карточках на React
-        </h1>
-      </header>
-      <WordForm onAdd={addWord} />
-      <p className="mx-auto mb-4 max-w-[1080px]">Всего слов: {words.length}</p>
-      <div className="mx-auto mb-4 max-w-[1080px]">
-        <button
-          type="button"
-          aria-expanded={showWords}
-          onClick={() => setShowWords(!showWords)}
-          className="min-h-11 rounded-xl bg-primary px-4 py-2 text-on-primary"
-        >
-          {showWords ? 'Скрыть слова' : 'Показать слова'}
-        </button>
-      </div>
-      {showWords && <section aria-label="Карточки слов" className="mx-auto grid max-w-[1080px] grid-cols-1 gap-4 md:grid-cols-3">
-        {words.map((item) => (
-          <WordCard
-            key={item.id ?? item.word}
-            word={item.word}
-            translation={item.translation}
-            category={item.category}
-            hint={item.hint}
-          />
-        ))}
-      </section>}
-    </main>
-  )
+import { Button } from './components/ui/button'
+import { Card, CardContent } from './components/ui/card'
+import PageHeader from './components/PageHeader'
+import DictionaryWords from './components/DictionaryWords'
+import DictionaryCategories from './components/DictionaryCategories'
+import LearningOverview from './components/LearningOverview'
+import AboutProject from './components/AboutProject'
+import { readDictionary } from './lib/dictionary'
+const sections = [{ id: 'learn', label: 'Учить' }, { id: 'words', label: 'Слова' }, { id: 'categories', label: 'Категории' }]
+// Собирает основу страницы и читает словарь без записи в браузер.
+export default function App() {
+ const [dictionary] = useState(readDictionary)
+ const [view, setView] = useState('learn')
+ return <div className="min-h-dvh bg-surface bg-page-glow px-4 py-4 font-sans text-on-surface [overflow-wrap:anywhere] sm:px-6 sm:py-6">
+ <div className="mx-auto max-w-[1080px] min-w-0">
+ <PageHeader />
+ <nav aria-label="Разделы" className="mb-4 grid grid-cols-[1fr_1fr_auto] gap-2 sm:grid-cols-3 sm:gap-4">{sections.map(section => <Button key={section.id} variant={view === section.id ? 'default' : 'outline'} className="min-h-12 min-w-11 px-2 text-base" aria-current={view === section.id ? 'page' : undefined} aria-controls="current-view" onClick={() => setView(section.id)}>{section.label}</Button>)}</nav>
+ {dictionary.error && <p role="status" className="mb-4 text-destructive">{dictionary.error}</p>}
+ <main id="current-view" className="mx-auto min-w-0 max-w-[680px]">
+ <Card className="min-w-0 rounded-2xl border border-card-outline bg-panel text-on-surface"><CardContent className="min-w-0">
+ {view === 'learn' && <LearningOverview cards={dictionary.cards} />}
+ {view === 'words' && <DictionaryWords {...dictionary} />}
+ {view === 'categories' && <DictionaryCategories {...dictionary} />}
+ </CardContent></Card>
+ </main>
+ <AboutProject />
+ <footer className="mt-8 text-center text-sm text-on-surface-variant">Карточки сохраняются в этом браузере.</footer>
+ </div>
+ </div>
 }
-
-export default App
-
