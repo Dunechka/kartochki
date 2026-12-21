@@ -6,7 +6,5 @@ export default function LearningOverview({ cards }) {
  <h2 id="progress-heading" className="text-sm font-semibold text-on-surface-variant">Общий прогресс</h2>
  <p>Знаю {known} из {cards.length} · {percent}%</p>
  <progress className="h-2 w-full accent-primary" max="100" value={percent} aria-labelledby="progress-heading" />
- <h3 className="pt-4 text-xl font-bold">Учить слова</h3>
- <p className="text-on-surface-variant">{cards.length ? 'Сохранённые карточки доступны в разделе «Слова».' : 'Пока нет карточек. Новые слова появятся здесь.'}</p>
  </section>
 }

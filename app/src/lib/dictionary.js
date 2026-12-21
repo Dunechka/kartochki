@@ -1,4 +1,14 @@
 const storageKey = 'english-flashcards-v1';
+
+// Сохраняет совместимый словарь и возвращает сообщение при ошибке.
+export function writeDictionary(dictionary) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ cards: dictionary.cards, categories: dictionary.categories }))
+    return ''
+  } catch {
+    return 'Не удалось сохранить карточки. Проверьте доступ к хранилищу браузера.'
+  }
+}
 // Читает прежние форматы словаря без записи в хранилище.
 export function readDictionary() {
   const defaultCategory = { id: 'uncategorized', name: 'Без категории', goal: null };
