@@ -138,10 +138,12 @@ export default function FlashcardPractice({ cards, categories, activeId, setActi
         <p aria-live="polite" className="text-sm">{active ? `${index + 1} из ${visibleCards.length}` : 'Нет карточек'}</p>
         <Button variant="outline" aria-label="Следующая карточка" disabled={busy || visibleCards.length < 2} onClick={event => moveCard(1, event)} className="min-h-11 min-w-11">→</Button>
       </div>
+      <div className="-mx-1 overflow-x-clip px-1 py-1">
       <button ref={cardRef} type="button" disabled={!active || busy} onClick={flipCard} aria-label={active ? (flipped ? 'Перевод: ' + active.translation + '. Показать слово' : 'Слово: ' + active.word + '. Показать перевод') : 'Пока нет карточек'} className={`flex min-h-28 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-card-gold/40 px-4 py-4 text-center shadow-card [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-100 ${flipped ? 'bg-card-back' : 'bg-card-front'}`}>
         <span lang={flipped ? 'ru' : 'en'} className="max-w-full whitespace-pre-wrap text-2xl font-bold text-card-word sm:text-3xl">{active ? flipped ? active.translation : active.word : 'Добавьте первое слово'}</span>
         <span className="text-sm text-on-surface-variant">{active ? 'Нажмите, чтобы перевернуть' : 'Начните свой словарь'}</span>
       </button>
+      </div>
     </>}
     <div className="grid grid-cols-2 gap-2">
       <Button disabled={!active || busy} aria-pressed={active?.known === true} onClick={() => markCard(true)} className="min-h-12 aria-pressed:ring-2 aria-pressed:ring-success">Знаю</Button>
