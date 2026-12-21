@@ -18,6 +18,7 @@ export default function App() {
  const [onlyUnknown, setOnlyUnknown] = useState(false)
  const [dialogOpen, setDialogOpen] = useState(false)
  const [storageError, setStorageError] = useState(dictionary.error)
+ const [practiceRevision, setPracticeRevision] = useState(0)
  const openerRef = useRef(null)
  const cardRef = useRef(null)
 
@@ -60,6 +61,50 @@ export default function App() {
    const available = unknown ? dictionary.cards.filter(card => !card.known) : dictionary.cards
    if (!available.some(card => card.id === activeId)) setActiveId(available[0]?.id ?? null)
  }
+
+ // Выбирает слово из списка и открывает его английской стороной.
+ function selectCard(id) {
+   setActiveId(id)
+   setPracticeRevision(current => current + 1)
+   setView('learn')
+   requestAnimationFrame(() => cardRef.current?.focus({ preventScroll: true }))
+ }
+
+ // Сохраняет исправления без изменения порядка и отметки знания.
+ function editCard(id, fields) {
+   const cards = dictionary.cards.map(card => card.id === id ? { ...card, ...fields } : card)
+   const message = saveDictionary({ ...dictionary, cards })
+   if (!message) setPracticeRevision(current => current + 1)
+   return message
+ }
+
+ // Удаляет только выбранную карточку, сохраняя категории и цели.
+ function deleteCard(id) {
+   const cards = dictionary.cards.filter(card => card.id !== id)
+   if (saveDictionary({ ...dictionary, cards })) return false
+   if (activeId === id) {
+     const available = onlyUnknown ? cards.filter(card => !card.known) : cards
+     setActiveId(available[0]?.id ?? null)
+     setPracticeRevision(current => current + 1)
+   }
+   return true
+ }
+
+ // Создаёт категорию с заданной целью после проверки формы.
+ function createCategory(fields) {
+   return saveDictionary({ ...dictionary, categories: [...dictionary.categories, { ...fields, id: crypto.randomUUID() }] })
+ }
+
+ // Меняет цель одной категории, сохраняя остальные данные словаря.
+ function saveCategoryGoal(id, goal) {
+   return saveDictionary({ ...dictionary, categories: dictionary.categories.map(category => category.id === id ? { ...category, goal } : category) })
+ }
+
+ // Переносит карточку в существующую категорию без изменения стороны и отметки.
+ function changeCardCategory(id, categoryId) {
+   if (!dictionary.categories.some(category => category.id === categoryId)) return
+   saveDictionary({ ...dictionary, cards: dictionary.cards.map(card => card.id === id ? { ...card, categoryId } : card) })
+ }
  return <div className="min-h-dvh overflow-x-clip bg-surface bg-page-glow px-4 py-4 font-sans text-on-surface [overflow-wrap:anywhere] sm:px-6 sm:py-6">
  <div className="mx-auto max-w-[1080px] min-w-0">
  <PageHeader />
@@ -69,10 +114,10 @@ export default function App() {
  <Card className="min-w-0 rounded-2xl border border-card-outline bg-panel text-on-surface"><CardContent className="min-w-0">
  <div hidden={view !== 'learn'}>
    <LearningOverview cards={dictionary.cards} />
-   <FlashcardPractice cards={dictionary.cards} activeId={activeId} setActiveId={setActiveId} onlyUnknown={onlyUnknown} onReviewChange={changeReview} onMark={markCard} onAdd={openAdd} cardRef={cardRef} visible={view === 'learn'} />
+   <FlashcardPractice key={practiceRevision} cards={dictionary.cards} categories={dictionary.categories} activeId={activeId} setActiveId={setActiveId} onlyUnknown={onlyUnknown} onReviewChange={changeReview} onMark={markCard} onAdd={openAdd} onCategoryChange={changeCardCategory} cardRef={cardRef} visible={view === 'learn'} />
  </div>
- {view === 'words' && <><Button onClick={openAdd} className="mb-4 min-h-12">Добавить слово</Button><DictionaryWords {...dictionary} /></>}
- {view === 'categories' && <DictionaryCategories {...dictionary} />}
+ <div hidden={view !== 'words'}><DictionaryWords {...dictionary} activeId={activeId} onlyUnknown={onlyUnknown} onSelect={selectCard} onEdit={editCard} onDelete={deleteCard} onAdd={openAdd} /></div>
+ <div hidden={view !== 'categories'}><DictionaryCategories {...dictionary} onCreate={createCategory} onSaveGoal={saveCategoryGoal} /></div>
  </CardContent></Card>
  </main>
  <AddCardDialog open={dialogOpen} onOpenChange={setDialogOpen} categories={dictionary.categories} onAdd={addCard} openerRef={openerRef} cardRef={cardRef} />

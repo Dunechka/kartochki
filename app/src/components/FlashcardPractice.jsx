@@ -3,7 +3,7 @@ import { Button } from './ui/button'
 import { Label } from './ui/label'
 
 // Показывает карточку с переворотом, подсказкой и сменой с прежней анимацией.
-export default function FlashcardPractice({ cards, activeId, setActiveId, onlyUnknown, onReviewChange, onMark, onAdd, cardRef, visible }) {
+export default function FlashcardPractice({ cards, categories, activeId, setActiveId, onlyUnknown, onReviewChange, onMark, onAdd, onCategoryChange, cardRef, visible }) {
   const [cardState, setCardState] = useState({ key: '', flipped: false, hintOpen: false })
   const [busy, setBusy] = useState(false)
   const [previousVisible, setPreviousVisible] = useState(visible)
@@ -150,5 +150,11 @@ export default function FlashcardPractice({ cards, activeId, setActiveId, onlyUn
     {(!cards.length || reviewFinished) && <Button onClick={onAdd} className="min-h-12 w-full sm:w-auto">Добавить слово</Button>}
     <Button variant="outline" disabled={!active?.hint || busy} aria-expanded={Boolean(active?.hint && hintOpen)} aria-controls="card-hint" onClick={() => setCardState({ key: cardKey, flipped, hintOpen: !hintOpen })} className="min-h-11">Подсказка</Button>
     {active?.hint && hintOpen && <p id="card-hint" className="whitespace-pre-wrap rounded-lg border-l-4 border-primary bg-surface-container p-4">{active.hint}</p>}
+    <div className="min-w-0 space-y-2">
+      <Label htmlFor="active-category">Категория карточки</Label>
+      <select id="active-category" disabled={!active || busy} value={active?.categoryId ?? 'uncategorized'} onChange={event => onCategoryChange(active.id, event.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-outline bg-surface px-4 py-2 focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50">
+        {categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}
+      </select>
+    </div>
   </section>
 }
