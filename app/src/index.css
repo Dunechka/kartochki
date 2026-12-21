@@ -1,1 +1,18 @@
+@import "tailwindcss";
 
+@theme {
+  --color-primary: #EBB85C;
+  --color-surface: #0D0F14;
+  --color-surface-container: #231F18;
+  --color-on-surface: #EDE1D4;
+  --color-on-surface-variant: #D0C4B4;
+  --color-outline: #9A8E7F;
+  --color-card-text: #F3EFE8;
+  --color-card-word: #FFFAF0;
+  --color-card-gold: #E8B55C;
+  --color-card-outline: rgb(243 239 232 / 12%);
+  --background-image-card-front: radial-gradient(circle at 50% 0%, rgb(232 181 92 / 16%), transparent 65%), linear-gradient(155deg, #22293A 0%, #151923 100%);
+  --background-image-page-glow: radial-gradient(circle at 12% 0%, rgb(235 184 92 / 14%), transparent 42%), radial-gradient(circle at 88% 12%, rgb(92 124 250 / 12%), transparent 45%);
+  --shadow-card: 0 16px 34px rgb(0 0 0 / 45%), inset 0 1px 0 rgb(255 255 255 / 8%);
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
